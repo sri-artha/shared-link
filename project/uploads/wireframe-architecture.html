@@ -1,0 +1,639 @@
+<title>AIforLND.com — Site Architecture &amp; Wireframes v2</title>
+<style>
+  :root{
+    --paper:#f5f6f8; --panel:#ffffff; --ink:#1b2430; --ink-2:#4a5568; --ink-3:#8a94a3;
+    --wire:#c3cad4; --wire-fill:#eceef2; --wire-fill-2:#e2e5ea;
+    --accent:#0e7c7b; --accent-ink:#0b5f5e; --accent-soft:#e3f0ef;
+    --flag:#9a6700; --flag-soft:#fdf3dc;
+    --new:#5b4bd1; --new-soft:#ecebfa;
+    --mono:Consolas,"SF Mono","Cascadia Code",monospace;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:"Segoe UI",system-ui,-apple-system,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#151a21; --panel:#1d232c; --ink:#e8ebf0; --ink-2:#aab4c2; --ink-3:#6d7887;
+      --wire:#3d4653; --wire-fill:#242b35; --wire-fill-2:#2b333f;
+      --accent:#4fb3b0; --accent-ink:#6cc7c4; --accent-soft:#1a3230;
+      --flag:#d9a441; --flag-soft:#33280f;
+      --new:#9d91ec; --new-soft:#272343;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#151a21; --panel:#1d232c; --ink:#e8ebf0; --ink-2:#aab4c2; --ink-3:#6d7887;
+    --wire:#3d4653; --wire-fill:#242b35; --wire-fill-2:#2b333f;
+    --accent:#4fb3b0; --accent-ink:#6cc7c4; --accent-soft:#1a3230;
+    --flag:#d9a441; --flag-soft:#33280f;
+    --new:#9d91ec; --new-soft:#272343;
+  }
+  :root[data-theme="light"]{
+    --paper:#f5f6f8; --panel:#ffffff; --ink:#1b2430; --ink-2:#4a5568; --ink-3:#8a94a3;
+    --wire:#c3cad4; --wire-fill:#eceef2; --wire-fill-2:#e2e5ea;
+    --accent:#0e7c7b; --accent-ink:#0b5f5e; --accent-soft:#e3f0ef;
+    --flag:#9a6700; --flag-soft:#fdf3dc;
+    --new:#5b4bd1; --new-soft:#ecebfa;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--paper); color:var(--ink); font-family:var(--serif); margin:0; line-height:1.55; font-size:16px;}
+  .doc{max-width:1120px; margin:0 auto; padding:48px 28px 120px;}
+
+  /* ── document chrome ── */
+  .doc-head{border-bottom:3px solid var(--ink); padding-bottom:24px; margin-bottom:8px;}
+  .doc-kicker{font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-ink); margin:0 0 10px;}
+  h1{font-family:var(--serif); font-size:clamp(28px,4.5vw,44px); line-height:1.12; margin:0 0 12px; text-wrap:balance;}
+  .doc-meta{font-family:var(--mono); font-size:12.5px; color:var(--ink-3); display:flex; flex-wrap:wrap; gap:6px 22px; margin:0; padding:0; list-style:none;}
+  h2{font-family:var(--serif); font-size:26px; margin:64px 0 6px; padding-top:26px; border-top:1px solid var(--wire); text-wrap:balance;}
+  h2 .num{font-family:var(--mono); font-size:14px; color:var(--ink-3); margin-right:12px; letter-spacing:.06em;}
+  .h2-sub{color:var(--ink-2); font-style:italic; margin:0 0 24px; max-width:68ch;}
+  p{max-width:72ch;}
+
+  /* ── strategy cards ── */
+  .strategy{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin:24px 0;}
+  .strat{background:var(--panel); border:1px solid var(--wire); border-radius:4px; padding:16px 18px;}
+  .strat b{font-family:var(--sans); font-size:13px; letter-spacing:.05em; text-transform:uppercase; color:var(--accent-ink); display:block; margin-bottom:6px;}
+  .strat p{font-size:14.5px; margin:0; color:var(--ink-2);}
+
+  /* ── sitemap ── */
+  .sitemap{background:var(--panel); border:1px solid var(--wire); border-radius:4px; padding:26px; overflow-x:auto; margin:22px 0;}
+  .sm-row{display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
+  .sm-node{font-family:var(--sans); font-size:13.5px; font-weight:600; border:1.5px solid var(--ink); border-radius:3px; padding:8px 14px; background:var(--wire-fill); white-space:nowrap;}
+  .sm-node.root{background:var(--ink); color:var(--paper);}
+  .sm-node.ext{border-style:dashed; font-weight:400; color:var(--ink-2);}
+  .sm-node small{display:block; font-weight:400; font-family:var(--mono); font-size:10.5px; color:inherit; opacity:.65; margin-top:2px;}
+  .sm-stem{text-align:center; color:var(--ink-3); font-family:var(--mono); font-size:12px; padding:6px 0;}
+  .sm-children{display:flex; gap:8px; flex-direction:column; margin-top:10px;}
+  .sm-child{font-family:var(--sans); font-size:12.5px; border:1px dashed var(--wire); border-radius:3px; padding:6px 10px; background:var(--paper); color:var(--ink-2); text-align:center;}
+  .sm-group{display:flex; flex-direction:column;}
+  .sm-tier{font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); text-align:center; margin:22px 0 10px; border-top:1px dashed var(--wire); padding-top:14px;}
+
+  /* ── page spec blocks ── */
+  .page-spec{margin-top:56px;}
+  .ps-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:10px 18px; margin-bottom:4px;}
+  .ps-head h3{font-family:var(--serif); font-size:22px; margin:0;}
+  .ps-url{font-family:var(--mono); font-size:12.5px; color:var(--ink-3);}
+  .ps-badge{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; padding:3px 8px; border-radius:2px;}
+  .ps-badge.new{background:var(--new-soft); color:var(--new);}
+  .ps-badge.keep{background:var(--accent-soft); color:var(--accent-ink);}
+  .ps-job{font-style:italic; color:var(--ink-2); margin:2px 0 18px; max-width:78ch;}
+  .spec-grid{display:grid; grid-template-columns:minmax(0,1.7fr) minmax(220px,1fr); gap:20px; align-items:start;}
+  @media (max-width:800px){ .spec-grid{grid-template-columns:1fr;} }
+
+  /* wireframe column: sans = the future website's voice */
+  .wire-col{display:flex; flex-direction:column; gap:10px; font-family:var(--sans);}
+  .wbox{border:1.5px solid var(--wire); background:var(--panel); border-radius:3px; padding:14px 16px; position:relative;}
+  .wbox.tint{background:var(--wire-fill);}
+  .wlabel{font-family:var(--mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); display:block; margin-bottom:8px;}
+  .wh1{font-size:19px; font-weight:700; line-height:1.25; margin:0 0 6px; text-wrap:balance;}
+  .wsub{font-size:13.5px; color:var(--ink-2); margin:0 0 10px; max-width:60ch;}
+  .wsmall{font-size:12.5px; color:var(--ink-2); margin:6px 0 0;}
+  .wsmall b{color:var(--ink);}
+  .cta{display:inline-block; font-size:12px; font-weight:600; border-radius:3px; padding:5px 12px; margin:2px 6px 2px 0; background:var(--accent); color:#fff;}
+  .cta.ghost{background:transparent; color:var(--accent-ink); border:1.5px solid var(--accent);}
+  .cols{display:grid; gap:8px; margin-top:4px;}
+  .cols.c3{grid-template-columns:repeat(3,1fr);}
+  .cols.c2{grid-template-columns:repeat(2,1fr);}
+  @media (max-width:640px){ .cols.c3,.cols.c2{grid-template-columns:1fr;} }
+  .cell{border:1px dashed var(--wire); border-radius:3px; padding:10px 12px; background:var(--paper);}
+  .cell b{font-size:13px; display:block; margin-bottom:4px;}
+  .cell p{font-size:12px; color:var(--ink-2); margin:0; max-width:none;}
+  .chip{display:inline-block; font-size:11px; border:1px solid var(--wire); border-radius:99px; padding:2px 10px; margin:2px 4px 2px 0; color:var(--ink-2); background:var(--paper);}
+  .chip.on{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+  .metric-row{display:grid; grid-template-columns:repeat(4,1fr); gap:8px;}
+  @media (max-width:640px){ .metric-row{grid-template-columns:repeat(2,1fr);} }
+  .metric{text-align:center; border:1px dashed var(--wire); border-radius:3px; padding:10px 6px; background:var(--paper);}
+  .metric b{font-size:17px; display:block; font-variant-numeric:tabular-nums;}
+  .metric span{font-size:10.5px; color:var(--ink-2); line-height:1.3; display:block; margin-top:3px;}
+  .flag{display:inline-block; font-family:var(--mono); font-size:10px; letter-spacing:.08em; background:var(--flag-soft); color:var(--flag); border-radius:2px; padding:2px 7px; text-transform:uppercase; vertical-align:middle; font-style:normal;}
+  .reuse{display:inline-block; font-family:var(--mono); font-size:10px; letter-spacing:.08em; background:var(--accent-soft); color:var(--accent-ink); border-radius:2px; padding:2px 7px; text-transform:uppercase; vertical-align:middle; font-style:normal;}
+  .media-slot{border:1px dashed var(--wire); background:repeating-linear-gradient(45deg,var(--wire-fill),var(--wire-fill) 8px,var(--panel) 8px,var(--panel) 16px); border-radius:3px; min-height:56px; display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:11px; color:var(--ink-3); margin-top:8px; text-align:center; padding:8px;}
+  .strip{display:flex; flex-wrap:wrap; gap:6px 14px; font-size:11.5px; color:var(--ink-2); border:1px dashed var(--wire); border-radius:3px; padding:8px 12px; background:var(--paper);}
+  .strip span::before{content:"✓ "; color:var(--accent-ink);}
+
+  /* notes column: serif = the spec's voice */
+  .notes{border-left:3px solid var(--accent); padding:2px 0 2px 16px; font-size:14px; color:var(--ink-2); position:sticky; top:20px;}
+  .notes h4{font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-ink); margin:0 0 10px;}
+  .notes ul{margin:0; padding-left:16px; display:flex; flex-direction:column; gap:9px;}
+  .notes li{max-width:38ch;}
+  .notes em{color:var(--ink);}
+
+  /* tables */
+  .tblwrap{overflow-x:auto; border:1px solid var(--wire); border-radius:4px; margin:20px 0;}
+  table{border-collapse:collapse; width:100%; font-family:var(--sans); font-size:13.5px; background:var(--panel);}
+  th{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; text-align:left; color:var(--ink-3); border-bottom:2px solid var(--wire); padding:10px 14px; white-space:nowrap;}
+  td{border-bottom:1px solid var(--wire-fill-2); padding:10px 14px; vertical-align:top; color:var(--ink-2);}
+  td:first-child{color:var(--ink); font-weight:600;}
+  tr:last-child td{border-bottom:none;}
+  td code{font-family:var(--mono); font-size:12px; color:var(--accent-ink); word-break:break-all;}
+
+  .open-q{background:var(--flag-soft); border:1px solid var(--flag); border-radius:4px; padding:18px 22px; margin-top:24px;}
+  .open-q h4{margin:0 0 10px; font-family:var(--mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--flag);}
+  .open-q ol{margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:14.5px;}
+  .legend{display:flex; flex-wrap:wrap; gap:10px 20px; font-family:var(--mono); font-size:11.5px; color:var(--ink-3); margin-top:18px;}
+  .legend .sw{display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:6px; vertical-align:-1px;}
+</style>
+
+<div class="doc">
+<header class="doc-head">
+  <p class="doc-kicker">Working document · v2 — handoff spec for Claude Design</p>
+  <h1>AIforLND.com — Site Architecture &amp; Wireframes</h1>
+  <ul class="doc-meta">
+    <li>Updated 22 Jul 2026</li>
+    <li>Sources: current aiforlnd.com · demo-gallery sheet · ICP &amp; Messaging worksheet · "Practice, Not Content" whitepaper</li>
+    <li>Build target: Astro, deployed directly · Owner: Garima / Artha Learning</li>
+  </ul>
+  <div class="legend">
+    <span><span class="sw" style="background:var(--accent)"></span>conversion CTA</span>
+    <span><span class="sw" style="background:var(--flag)"></span>needs confirmation</span>
+    <span><span class="sw" style="background:var(--new)"></span>net-new page</span>
+    <span><span class="sw" style="background:var(--accent-soft); border:1px solid var(--accent)"></span>REUSE = lift from current site</span>
+  </div>
+</header>
+
+<!-- ════════════════ 1. STRATEGY ════════════════ -->
+<h2><span class="num">01</span>Strategy the architecture serves</h2>
+<p class="h2-sub">Every structural choice below traces back to four findings from the ICP worksheet.</p>
+<div class="strategy">
+  <div class="strat"><b>The demo is the #1 converter</b>
+    <p>"Seeing the demo explained is the key to converting them." The Demo Gallery is a top-level menu item and the hero's primary CTA. Every page funnels toward seeing it in action.</p></div>
+  <div class="strat"><b>Biggest competitors: status quo &amp; internal IT</b>
+    <p>The site must manufacture the trigger (evidence, quick wins, cost of doing nothing) and disarm IT (Security page + IT-friendly proof: SCORM drop-in, BYO-LLM, data residency, patent-pending grounding, security one-pager).</p></div>
+  <div class="strat"><b>Champion-plus-approver buying path</b>
+    <p>Buyers are hands-on L&amp;D pros who sell it upward. The Resources landing routes three buyer types; the Buying Process page arms the champion. Transparent published pricing is a differentiator vs. Tenor / Mobile Coach.</p></div>
+  <div class="strat"><b>Three ICPs, evidence-led</b>
+    <p>Corporate L&amp;D (do more with less, cut AI noise), Higher Ed (budget + IT bottleneck), Associations (member value + grant impact) — in that order of prominence. The "Practice, Not Content" whitepaper supplies real outcome numbers; lead with them.</p></div>
+</div>
+
+<!-- ════════════════ 2. SITEMAP ════════════════ -->
+<h2><span class="num">02</span>Sitemap &amp; navigation</h2>
+<p class="h2-sub">Seven menu items in the main nav. A second tier of search-friendly use-case pages and legal/utility pages lives outside the nav, linked from Home, the Demo Gallery, and the footer.</p>
+<div class="sitemap">
+  <div class="sm-row"><span class="sm-node root">AIforLND.com</span></div>
+  <div class="sm-stem">│</div>
+  <div class="sm-row">
+    <div class="sm-group"><span class="sm-node">Home<small>/</small></span></div>
+    <div class="sm-group"><span class="sm-node">Demo Gallery<small>/demos/ · as-is</small></span></div>
+    <div class="sm-group"><span class="sm-node">Resources<small>/resources/ + dropdown</small></span>
+      <div class="sm-children">
+        <span class="sm-child">Resources landing — /resources/ ★new</span>
+        <span class="sm-child">Security &amp; Data Privacy — /security/</span>
+        <span class="sm-child">How to Buy AIReady — /buying-process/ ★new</span>
+        <span class="sm-child">Articles / Blog — /articles/</span>
+      </div></div>
+    <div class="sm-group"><span class="sm-node">FAQ<small>/faq/</small></span></div>
+    <div class="sm-group"><span class="sm-node">Pricing<small>/pricing/</small></span></div>
+    <div class="sm-group"><span class="sm-node">Get Started<small>/get-started/ · button style</small></span></div>
+    <div class="sm-group"><span class="sm-node ext">Log In<small>→ customer portal (no design)</small></span></div>
+  </div>
+  <div class="sm-tier">Second tier — not in main nav, indexed for search</div>
+  <div class="sm-row">
+    <div class="sm-group"><span class="sm-node" style="border-color:var(--new); color:var(--new)">Use Cases<small>/use-cases/… · rebuilt from current product pages</small></span>
+      <div class="sm-children">
+        <span class="sm-child">AI Coaching and Learner Support</span>
+        <span class="sm-child">Roleplay and Conversational Practice</span>
+        <span class="sm-child">Instant Feedback and Assessment</span>
+        <span class="sm-child">Document and Policy Support</span>
+        <span class="sm-child">Dynamic Scenarios</span>
+        <span class="sm-child">Custom AI Learning Experiences</span>
+      </div></div>
+    <div class="sm-group"><span class="sm-node ext">Utility &amp; legal<small>reuse as-is</small></span>
+      <div class="sm-children">
+        <span class="sm-child">About · Contact</span>
+        <span class="sm-child">Privacy Policy · Terms &amp; Conditions</span>
+        <span class="sm-child">Whitepaper: Practice, Not Content (gated)</span>
+      </div></div>
+  </div>
+</div>
+<p><b>Global elements.</b> Sticky header with "Get Started" as the visually distinct button; Log In quiet, right-most. Footer: the 7 menu items + the 6 use-case pages + About, Contact, Privacy, Terms, LinkedIn/YouTube, security one-pager download. A slim pre-footer CTA band ("See AIReady in action") repeats on every page except Get Started.</p>
+
+<!-- ════════════════ 3. HOME ════════════════ -->
+<h2><span class="num">03</span>Page-by-page wireframes</h2>
+
+<section class="page-spec" id="home">
+  <div class="ps-head"><h3>Home</h3><span class="ps-url">/</span><span class="ps-badge keep">rebuilt</span></div>
+  <p class="ps-job">Job: make a stretched L&amp;D professional think "this makes my existing content work harder — and I could show my leadership something real, fast." Make AIReady tangible within seconds, then route to demos.</p>
+  <div class="spec-grid">
+    <div class="wire-col">
+      <div class="wbox tint">
+        <span class="wlabel">Section 1 · Hero</span>
+        <p class="wh1">You don't need more content. You need your existing content to do more.</p>
+        <p class="wsub">Subhead: "AIReady supports your learners with personalized practice and coaching that is always relevant, available, and up to date."</p>
+        <span class="cta">Explore Interactive Demos → /demos/</span><span class="cta ghost">Get Started → /get-started/</span>
+        <div class="media-slot">HERO VISUAL — an actual AI interaction inside a recognizable eLearning/LMS environment.<br>Animated 4-beat sequence: ① learner asks a question → ② AI answers from an approved document → ③ learner enters a realistic practice scenario → ④ learner receives individualized feedback.<br>Loops; respects prefers-reduced-motion (static frame ② as fallback).</div>
+      </div>
+      <div class="wbox">
+        <span class="wlabel">Section 2 · Credibility &amp; trust strip (narrow band, directly below hero)</span>
+        <div class="strip">
+          <span>Built specifically for learning and development</span>
+          <span>Works with Storyline, Rise, SCORM, LMS platforms, and web-based learning</span>
+          <span>Secure, encrypted interactions</span>
+          <span>Customer content is never used to train public AI models</span>
+          <span>Patent-pending document-grounding technology</span>
+          <span>Built by Artha Learning's award-winning learning team</span>
+        </div>
+      </div>
+      <div class="wbox">
+        <span class="wlabel">Section 3 · Success metrics band <span class="reuse">source: Practice, Not Content whitepaper</span></span>
+        <div class="metric-row">
+          <div class="metric"><b>94.6%</b><span>of learners reported confidence in the target skill</span></div>
+          <div class="metric"><b>87%</b><span>satisfied with AI practice, across three real deployments</span></div>
+          <div class="metric"><b>60%</b><span>named the AI practice the most valuable part of the course — unprompted</span></div>
+          <div class="metric"><b>N,NNN</b><span>AIReady interactions every week <span class="flag">number tbc</span></span></div>
+        </div>
+        <p class="wsmall">Caption under band: "Results from production deployments at a large public university, a global security firm, and a leading medical education provider." Links to whitepaper.</p>
+        <p class="wsmall"><b>Alternate/additional metric options</b> (pick 4, keep the rest for other pages): · industries served ("higher ed, medical education, security, aviation, associations" <span class="flag">confirm list</span>) · number of live AI interactions in production · "median improvement from passive eLearning: 6% — the gap AIReady closes" (whitepaper framing stat) · &lt;5 min to build an interaction in Studio · ~4 weeks to a live turnkey build · unlimited modules, one flat price · AI query data deleted within 30 days.</p>
+      </div>
+      <div class="wbox">
+        <span class="wlabel">Section 4 · Benefits — 3-up (final messaging, verbatim)</span>
+        <div class="cols c3">
+          <div class="cell"><b>Give learners zero-friction, high-impact AI for learning</b><p>Bring AI support into the flow of learning. Ask questions, replay realistic scenarios, get instant feedback, practice until it sticks — all inside your eLearning module or LMS.</p></div>
+          <div class="cell"><b>Ground interactions in your approved content</b><p>AIReady answers only from the documents you choose. When they change, every roleplay and coaching interaction updates automatically. No need to touch your LMS or SCORM packages.</p></div>
+          <div class="cell"><b>Create without constraints</b><p>Work with our team or built-in tools. Deliver custom roleplays, coaches, evaluations, and entirely new interaction types — built around your organization's unique content, context and requirements.</p></div>
+        </div>
+        <p class="wsmall">Each card expands (or reveals on scroll) its matching <b>feature</b> paragraph: embed-anywhere (after a concept, before an assessment, inside a scenario, at the point of confusion) · patent-pending document reading process, encrypted, never used to train models, reduces hallucinations · bespoke over off-the-shelf.</p>
+      </div>
+      <div class="wbox">
+        <span class="wlabel">Section 5 · Use cases — by interaction type (links to /use-cases/ pages)</span>
+        <p class="wsub">"What can it be?" Six tiles, each linking to its use-case page; each use-case page links onward to matching demos.</p>
+        <div class="cols c3">
+          <div class="cell"><b>AI Coaching &amp; Learner Support</b><p>Sales Sandbox · Socratic Coach · Adaptive Tone</p></div>
+          <div class="cell"><b>Roleplay &amp; Conversational Practice</b><p>Conflict Resolution · Customer Service</p></div>
+          <div class="cell"><b>Instant Feedback &amp; Assessment</b><p>Rubric-driven feedback · Confidence assessment</p></div>
+          <div class="cell"><b>Document &amp; Policy Support</b><p>SOPs &amp; policies become assistants</p></div>
+          <div class="cell"><b>Dynamic Scenarios</b><p>Scenarios that respond to what learners actually write</p></div>
+          <div class="cell"><b>Custom AI Learning Experiences</b><p>New interaction types built for your context</p></div>
+        </div>
+      </div>
+      <div class="wbox">
+        <span class="wlabel">Section 6 · Use cases — by audience (order: Corporate → Higher Ed → Associations)</span>
+        <div class="cols c3">
+          <div class="cell"><b>Corporate L&amp;D</b><p>A force-multiplier for a downsized team: scale 1:1 practice to every learner without adding headcount. Free your team from the hamster wheel of creating endless new content.</p></div>
+          <div class="cell"><b>Higher Ed</b><p>Add 24/7 Socratic coaching and practice on your own curriculum — no IT project, drops into your LMS as SCORM.</p></div>
+          <div class="cell"><b>Associations</b><p>Give members more value and make funded programs visibly innovative — grounded safely in your own (even sensitive) content.</p></div>
+        </div>
+      </div>
+      <div class="wbox tint">
+        <span class="wlabel">Section 7 · Managed services (verbatim from messaging)</span>
+        <p class="wsub"><b>AIReady is not a chatbot dropped into a course.</b> Every build combines learning strategy, prompt design, content grounding, testing, and iteration. We handle the invisible work — structuring the interaction, grounding it in your materials, shaping AI behavior, testing edge cases — so learners get useful, contextual support right when they need it.</p>
+      </div>
+      <div class="wbox">
+        <span class="wlabel">Section 8 · Social proof <span class="reuse">testimonials: reuse current site</span></span>
+        <p class="wsub">4 testimonials from current site (commercial eLearning, Masters student, Higher-Ed "feels like Magic", Corporate "game changer"). <b>No client logos.</b> Instead, anonymized descriptors under each quote or as a strip: "A large public university · A global security firm · A leading medical education provider · A leading call center."</p>
+      </div>
+      <div class="wbox tint">
+        <span class="wlabel">Section 9 · Closing CTA band</span>
+        <p class="wh1" style="font-size:16px">The demo is what convinces people. Watch one — or get a live sandbox.</p>
+        <span class="cta">Explore Interactive Demos</span><span class="cta ghost">Get Started</span>
+      </div>
+    </div>
+    <aside class="notes"><h4>Annotations</h4>
+      <ul>
+        <li>H1 is now <em>static</em> — the rotating-word variant is dropped.</li>
+        <li>Hero visual is the page's one big design investment; everything after it stays quiet. Claude Design may build it as a lightweight CSS/JS sequence, not video.</li>
+        <li>All demo-request CTAs site-wide use the HubSpot form URL (see Build Notes) — never /aidemos/.</li>
+        <li>Do <em>not</em> reuse the current hero "Transforming Learning with AI".</li>
+        <li>Anti-noise line to place near benefits: "Custom AI grounded in your content — not another generic AI feature."</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ════════════════ DEMO GALLERY ════════════════ -->
+<section class="page-spec" id="demos">
+  <div class="ps-head"><h3>Demo Gallery</h3><span class="ps-url">/demos/</span><span class="ps-badge keep">as-is — reuse unchanged</span></div>
+  <p class="ps-job">Decision: keep the existing page exactly as it is. It is sheet-driven (published Google Sheet CSV), so the team updates demos with zero code. Port the current page into the Astro build unchanged — same markup, same data source, same behavior.</p>
+  <div class="spec-grid">
+    <div class="wire-col">
+      <div class="wbox">
+        <span class="wlabel">Reuse spec <span class="reuse">reuse current page 1:1</span></span>
+        <p class="wsub">Current inventory for reference — 9 active demos in 5 categories: <b>AI Coach</b> (Sales Sandbox★, Socratic Coach★, Adaptive Tone), <b>AI Roleplay</b> (Conflict Resolution, Customer Service), <b>AI Assessment</b> (Rubric-Driven Feedback★, DominKnow Confidence), <b>AI Personalization</b> (Personalized Learning★), <b>Document Retrieval</b>. ★ = Featured. Escalation CTA at the bottom ("Want working links you can actually play with? Book a call") stays.</p>
+        <p class="wsmall"><span class="flag">data fix</span> In the sheet, "Adaptive Tone Coach" currently duplicates Personalized Learning's description and YouTube URL — fix in the sheet, not the site.</p>
+      </div>
+    </div>
+    <aside class="notes"><h4>Annotations</h4>
+      <ul>
+        <li>Only change: the new global header/footer wrap the page so nav is consistent.</li>
+        <li>Use-case pages link INTO the gallery; no changes needed on the gallery side.</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ════════════════ RESOURCES LANDING ════════════════ -->
+<section class="page-spec" id="resources">
+  <div class="ps-head"><h3>Resources — landing page</h3><span class="ps-url">/resources/</span><span class="ps-badge new">net-new page</span></div>
+  <p class="ps-job">Job: help different buyer types find the information needed to move forward. Three doors matched to the three people in the buying committee.</p>
+  <div class="spec-grid">
+    <div class="wire-col">
+      <div class="wbox tint">
+        <span class="wlabel">Hero</span>
+        <p class="wh1">Resources for building responsible, effective AI learning</p>
+      </div>
+      <div class="wbox">
+        <span class="wlabel">Resource path cards — 3-up</span>
+        <div class="cols c3">
+          <div class="cell"><b>For Learning Teams</b><p>Use-case planning (→ /use-cases/) · learning design guidance (→ articles) · demo examples (→ /demos/) · implementation articles &amp; tutorials · the Practice, Not Content whitepaper (gated).</p></div>
+          <div class="cell"><b>For IT, Security &amp; Legal</b><p>Security overview (→ /security/) · data handling &amp; residency · AI model and training policy (incl. patent-pending grounding) · architecture &amp; technical documentation · security one-pager (PDF).</p></div>
+          <div class="cell"><b>For Procurement &amp; Leadership</b><p>Buying guide (→ /buying-process/) · pilot planning · pricing (→ /pricing/) · success metrics &amp; evidence (whitepaper stats) · business case resources ("pitch deck for your boss").</p></div>
+        </div>
+      </div>
+      <div class="wbox tint"><span class="wlabel">CTA</span>
+        <span class="cta">Explore Interactive Demos</span><span class="cta ghost">Get Started</span>
+      </div>
+    </div>
+    <aside class="notes"><h4>Annotations</h4>
+      <ul>
+        <li>The Resources nav item opens a dropdown (Security / How to Buy / Articles) but clicking "Resources" itself lands here.</li>
+        <li>Cards may list items as plain links — this page is a switchboard, keep it to one screen.</li>
+        <li>Some linked assets don't exist yet (architecture docs, pilot planning guide) — ship the page with what exists; add the rest as they're written.</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ════════════════ SECURITY ════════════════ -->
+<section class="page-spec" id="security">
+  <div class="ps-head"><h3>Resources → Security &amp; Data Privacy</h3><span class="ps-url">/security/</span><span class="ps-badge keep">keep &amp; sharpen</span></div>
+  <p class="ps-job">Job: let the L&amp;D champion hand one URL to their IT/security reviewer and pass. Written for two readers at once: the reassured buyer and the skeptical reviewer. <span class="reuse">content: reuse current /security/ page copy, restructured as below</span></p>
+  <div class="spec-grid">
+    <div class="wire-col">
+      <div class="wbox tint">
+        <span class="wlabel">Hero <span class="reuse">reuse copy</span></span>
+        <p class="wh1">Your data stays yours, always</p>
+        <p class="wsub">Content is used only to answer your learners — never to train AI models. Contractually enforced with our AI providers.</p>
+        <span class="cta ghost">Download the security one-pager (PDF)</span>
+      </div>
+      <div class="wbox">
+        <span class="wlabel">Trust pillars — 5-up <span class="reuse">reuse claims from current page</span></span>
+        <div class="cols c2">
+          <div class="cell"><b>Patent-pending document grounding</b><p>Our patent-pending document reading process lets you safely upload content and point AI interactions to it — encrypted, never used to train models, reducing hallucinations. (Give this pillar visual prominence.)</p></div>
+          <div class="cell"><b>No model training</b><p>Documents &amp; conversations never train models; query data deleted within 30 days.</p></div>
+          <div class="cell"><b>US data residency</b><p>AWS US storage; US enterprise AI models by default; non-US only on request.</p></div>
+          <div class="cell"><b>Encrypted end to end</b><p>TLS 1.2+ in transit, AWS KMS at rest, tenant isolation, unique API keys, domain allow-listing.</p></div>
+          <div class="cell"><b>PII-minimizing by design</b><p>No personal info required; pseudonymous learner IDs recommended; minimal logging by default.</p></div>
+        </div>
+      </div>
+      <div class="wbox">
+        <span class="wlabel">"Built to pass your IT review" section</span>
+        <p class="wsub">Speaks directly to the champion-vs-IT dynamic: no IT build required (SCORM/HTML5 drop-in) · BYO / enterprise LLM supported if IT prefers their approved model · security one-pager + data-location confirmation available for review · responsible-AI framework (source integrity, human oversight, data stewardship, transparency, governance — links to article).</p>
+      </div>
+      <div class="wbox tint">
+        <span class="wlabel">CTA</span>
+        <span class="cta">Email our security team</span><span class="cta ghost">Get Started</span>
+      </div>
+    </div>
+    <aside class="notes"><h4>Annotations</h4>
+      <ul>
+        <li>Be honest on certifications: no SOC 2 claim. Position as <em>"sufficiently safe for this application, and transparent about exactly how."</em> Competitors hide behind badges; we show the actual controls.</li>
+        <li>The patent-pending pillar is the "clearly visible" home for the patent story (also in the Home trust strip and Benefit #2 feature).</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ════════════════ BUYING PROCESS ════════════════ -->
+<section class="page-spec" id="buying">
+  <div class="ps-head"><h3>Resources → How to Buy AIReady</h3><span class="ps-url">/buying-process/</span><span class="ps-badge new">net-new page</span></div>
+  <p class="ps-job">Job: arm the internal champion. The ICP shows a champion-plus-approver path — this page removes "how do I even do this?" and gives them the leadership pitch. A numbered path is earned here: it's a genuine sequence. <b>Decision: no free-trial step</b> — risk-removal is the first-month refund plus live sandbox links from the demo call.</p>
+  <div class="spec-grid">
+    <div class="wire-col">
+      <div class="wbox tint">
+        <span class="wlabel">Hero</span>
+        <p class="wh1">From "this is so cool" to live in your LMS</p>
+        <p class="wsub">No procurement maze, no IT project, no per-seat math. Here's exactly how teams bring AIReady in.</p>
+      </div>
+      <div class="wbox">
+        <span class="wlabel">The path — 5 steps</span>
+        <div class="cols c2">
+          <div class="cell"><b>1 · See it</b><p>Watch demos, then book a call for live sandbox links on your kind of content.</p></div>
+          <div class="cell"><b>2 · Pick your first win</b><p>Scope one high-visibility use case (a roleplay, a coach in one module). Small pilot, fast proof. Works for grant-funded projects too.</p></div>
+          <div class="cell"><b>3 · Clear IT &amp; security</b><p>Hand over the security one-pager and data-residency confirmation. SCORM drop-in = no integration project. BYO-LLM if IT prefers.</p></div>
+          <div class="cell"><b>4 · Choose your path</b><p>Business subscription ($4,800/yr, credit card or invoice) — or a custom Enterprise turnkey build through procurement/PO.</p></div>
+          <div class="cell"><b>5 · Launch in weeks</b><p>Three onboarding calls with Business; ~4 weeks to a live turnkey build. First-month full refund, no questions asked.</p></div>
+        </div>
+      </div>
+      <div class="wbox">
+        <span class="wlabel">"Making the case to leadership" block</span>
+        <p class="wsub">Talking points for the champion: visible innovation fast · whitepaper evidence (94.6% confidence, 87% satisfaction) · Learner Insights data for the ROI story · flat price vs. per-seat platforms · the cost of doing nothing (passive eLearning's median 6% improvement; stale courses; falling behind on AI).</p>
+        <p class="wsmall"><span class="flag">idea</span> Downloadable one-page "pitch deck for your boss" — strongest lead magnet candidate on the site.</p>
+      </div>
+      <div class="wbox tint">
+        <span class="wlabel">CTA</span>
+        <span class="cta">Book a demo</span><span class="cta ghost">See pricing</span>
+      </div>
+    </div>
+    <aside class="notes"><h4>Annotations</h4>
+      <ul>
+        <li><em>No "get a trial" step</em> — agreed. A self-serve trial invites unsupported first impressions of a product whose value shows up in configured, grounded builds; the sandbox-on-a-call plus first-month refund covers the same risk without that downside.</li>
+        <li>Mirror ICP trigger language in the intro: board reporting, restructuring, funding windows, "what can you do for us?"</li>
+        <li>Keep it honest and short — a guide, not a sales page. The selling happened before they got here.</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ════════════════ ARTICLES ════════════════ -->
+<section class="page-spec" id="articles">
+  <div class="ps-head"><h3>Resources → Articles</h3><span class="ps-url">/articles/</span><span class="ps-badge keep">consolidate</span></div>
+  <p class="ps-job">Job: educate the "Educate + Convince" segments and hold SEO ground. Consolidates currently scattered blog/publication content into one index. <span class="reuse">content: reuse existing articles</span></p>
+  <div class="spec-grid">
+    <div class="wire-col">
+      <div class="wbox">
+        <span class="wlabel">Index — card grid, category filters</span>
+        <p class="wsub">Categories: Evidence &amp; research · Responsible AI &amp; security · Product updates · Tutorials &amp; how-to.</p>
+        <div class="cols c2">
+          <div class="cell"><b>Practice, Not Content (blog + gated whitepaper)</b><p>The evidence for AI coaching — the site's cornerstone content piece</p></div>
+          <div class="cell"><b>Responsible AI Framework</b><p>The five-layer accountability stack</p></div>
+          <div class="cell"><b>Model update: GPT-5.4 Mini</b><p>What changed and what to spot-check</p></div>
+          <div class="cell"><b>Build a feedback bot</b><p>FeedbackReady tutorial for Storyline/Rise</p></div>
+        </div>
+        <p class="wsmall">Each article ends with a contextual CTA (tutorial → Get Started; responsible AI → Security; evidence → whitepaper form).</p>
+      </div>
+    </div>
+    <aside class="notes"><h4>Annotations</h4>
+      <ul>
+        <li>Articles are authored as Markdown in the Astro repo (content collections) — no external CMS.</li>
+        <li>Editorial roadmap targets ICP information gaps: "Can AI be added to existing courses without IT?", "How grounded AI avoids hallucinations", "Showing funders impact with Learner Insights", "How is this different from my LMS's AI?"</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ════════════════ USE-CASE PAGES ════════════════ -->
+<section class="page-spec" id="use-cases">
+  <div class="ps-head"><h3>Use-case pages (×6)</h3><span class="ps-url">/use-cases/…</span><span class="ps-badge new">rebuilt from current product pages</span></div>
+  <p class="ps-job">Decision: do NOT discard the current Digital Coach / Roleplay &amp; Simulations / Instant Feedback / Dynamic Scenarios content — recast it as six search-friendly use-case pages, linked from the Home tiles, Demo Gallery, Resources landing, and footer. Not in the main nav. <span class="reuse">content: reuse current product-page copy as the base for pages 1, 2, 3, 5</span></p>
+  <div class="spec-grid">
+    <div class="wire-col">
+      <div class="wbox">
+        <span class="wlabel">Shared template (all six pages)</span>
+        <p class="wsub">① H1 + one-paragraph promise in ICP language → ② "What it looks like" (embedded demo video(s) from the gallery for that category) → ③ How it works (grounded in your content, embeds via SCORM/HTML5) → ④ Who uses it (Corporate / Higher Ed / Associations mini-examples) → ⑤ CTA band (Explore Interactive Demos + Get Started).</p>
+        <div class="cols c2">
+          <div class="cell"><b>AI Coaching and Learner Support</b><p>base: current Digital Coach page · demos: Sales Sandbox, Socratic Coach, Adaptive Tone</p></div>
+          <div class="cell"><b>Roleplay and Conversational Practice</b><p>base: current Roleplay &amp; Simulations page · demos: Conflict Resolution, Customer Service</p></div>
+          <div class="cell"><b>Instant Feedback and Assessment</b><p>base: current Instant Feedback page · demos: Rubric-Driven Feedback, Confidence Assessment</p></div>
+          <div class="cell"><b>Document and Policy Support</b><p>new copy · demo: Document Retrieval</p></div>
+          <div class="cell"><b>Dynamic Scenarios</b><p>base: current Dynamic Scenarios page · demos: tbd</p></div>
+          <div class="cell"><b>Custom AI Learning Experiences</b><p>new copy — the "create without constraints" / managed-services story as a page</p></div>
+        </div>
+      </div>
+    </div>
+    <aside class="notes"><h4>Annotations</h4>
+      <ul>
+        <li>These are the SEO workhorses — one keyword theme each ("AI roleplay training", "AI feedback for eLearning", …). Title/meta per page.</li>
+        <li>Current product-page copy needs a rewrite pass into the new messaging voice, but structure/claims can be lifted.</li>
+        <li>301-redirect the old product-page URLs to their new use-case equivalents.</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ════════════════ FAQ ════════════════ -->
+<section class="page-spec" id="faq">
+  <div class="ps-head"><h3>FAQ</h3><span class="ps-url">/faq/</span><span class="ps-badge keep">keep &amp; extend</span></div>
+  <p class="ps-job">Job: objection handling at scale. <span class="reuse">content: reuse all 20 current Q&amp;As verbatim</span> in their three groups; add a fourth group that meets differentiation objections head-on.</p>
+  <div class="spec-grid">
+    <div class="wire-col">
+      <div class="wbox">
+        <span class="wlabel">Accordion groups</span>
+        <div class="cols c2">
+          <div class="cell"><b>About AIReady <span class="reuse">reuse</span></b><p>Existing 10 Qs: what it is, LMS/SCORM integration, privacy, analytics, WCAG, languages, tech requirements…</p></div>
+          <div class="cell"><b>Turnkey solutions <span class="reuse">reuse</span></b><p>Existing 4 Qs: no AI expertise needed, ~4-week timeline, what's included, what you provide.</p></div>
+          <div class="cell"><b>Business subscription <span class="reuse">reuse</span></b><p>Existing 6 Qs: components, skill level, authoring-tool compatibility, support, AI audio.</p></div>
+          <div class="cell"><b>★ How is this different? (new)</b><p>vs. our LMS's built-in AI · vs. LinkedIn Learning roleplay · vs. Articulate AI assistant · vs. building it with IT · "Why not just ChatGPT?" — answers drawn from the competitor worksheet.</p></div>
+        </div>
+      </div>
+    </div>
+    <aside class="notes"><h4>Annotations</h4>
+      <ul>
+        <li>The new group answers exact ICP quotes: <em>"My LMS has this, isn't it?"</em> and <em>"I don't know who to trust."</em></li>
+        <li>Add 2–3 buying Qs (refund, invoice vs. card, who owns the build) linking to /buying-process/.</li>
+        <li>Mark up with FAQ schema (JSON-LD) for search.</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ════════════════ PRICING ════════════════ -->
+<section class="page-spec" id="pricing">
+  <div class="ps-head"><h3>Pricing</h3><span class="ps-url">/pricing/</span><span class="ps-badge keep">restructure</span></div>
+  <p class="ps-job">Job: transparency as a weapon. Tenor and Mobile Coach hide pricing; we publish it. Two clear paths, flat-not-per-seat framing, risk removed. <span class="reuse">plan details &amp; feature list: reuse current pricing page verbatim</span></p>
+  <div class="spec-grid">
+    <div class="wire-col">
+      <div class="wbox tint">
+        <span class="wlabel">Framing header</span>
+        <p class="wh1">One flat price. Unlimited modules. No per-seat math.</p>
+        <p class="wsub">More usage never means more cost (within fair use). One subscription powers every roleplay, coach, feedback and assessment interaction you build.</p>
+      </div>
+      <div class="wbox">
+        <span class="wlabel">Two-card layout <span class="reuse">Business card: reuse current feature list</span></span>
+        <div class="cols c2">
+          <div class="cell"><b>AIReady Business — $500/mo or $4,800/yr (save 20%)</b><p>Unique key · portal access · starter Storyline file · unlimited modules &amp; usage · Learner Insights · RAG up to 512MB docs · enterprise LLM option · 3 onboarding calls · 2-day SLA support · card or invoice · Stripe checkout links (reuse current). First-month full refund, no questions asked.</p></div>
+          <div class="cell"><b>Enterprise / Turnkey — custom</b><p>We design, build, test and deploy for you: bot design, document integration, interface, deployment. ~4 weeks for standard builds. Procurement-friendly (PO/invoice, annual).</p></div>
+        </div>
+      </div>
+      <div class="wbox">
+        <span class="wlabel">Comparison context + pricing FAQs</span>
+        <p class="wsub">One quiet row: "100 seats of a generic content library ≈ $35–50k/yr. AIReady is $4,800/yr on <b>your</b> content." FAQs: fair use, what counts as a module, upgrade path Business→Enterprise, refund terms.</p>
+      </div>
+      <div class="wbox tint"><span class="wlabel">CTA</span>
+        <span class="cta">Subscribe (Stripe)</span><span class="cta ghost">Talk to us about Enterprise</span><span class="cta ghost">How buying works →</span>
+      </div>
+    </div>
+    <aside class="notes"><h4>Annotations</h4>
+      <ul>
+        <li>Starter tier is discontinued — nothing on the page may reference it. Business + custom Enterprise only.</li>
+        <li>ICP verbatim to honor: <em>"It is very reasonably priced."</em> Clarity IS the design.</li>
+        <li>Competitor row stays factual and unnamed ("generic content libraries"), not a call-out table.</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ════════════════ GET STARTED ════════════════ -->
+<section class="page-spec" id="get-started">
+  <div class="ps-head"><h3>Get Started</h3><span class="ps-url">/get-started/</span><span class="ps-badge new">net-new page</span></div>
+  <p class="ps-job">Job: the single conversion surface every CTA on the site resolves to. Three doors matched to buyer temperature, plus "what happens next" to kill hesitation.</p>
+  <div class="spec-grid">
+    <div class="wire-col">
+      <div class="wbox tint">
+        <span class="wlabel">Hero</span>
+        <p class="wh1">See what your content can do</p>
+        <p class="wsub">Pick the path that fits where you are today.</p>
+      </div>
+      <div class="wbox">
+        <span class="wlabel">Three doors</span>
+        <div class="cols c3">
+          <div class="cell"><b>Just looking</b><p>→ Demo Gallery. Watch real interactions in 2 minutes.</p></div>
+          <div class="cell"><b>Ready to talk</b><p>→ Book a demo (HubSpot form, embedded). Live sandbox links on your kind of content.</p></div>
+          <div class="cell"><b>Ready to build</b><p>→ Start a Business subscription today, or scope an Enterprise build.</p></div>
+        </div>
+      </div>
+      <div class="wbox">
+        <span class="wlabel">What happens next (sets expectations)</span>
+        <p class="wsub">Demo call → sandbox on your content → pick a first win → live in weeks. Plus: first-month refund, 3 onboarding calls, real humans with a 2-day SLA.</p>
+      </div>
+    </div>
+    <aside class="notes"><h4>Annotations</h4>
+      <ul>
+        <li>Embedded HubSpot demo form — canonical URL in Build Notes.</li>
+        <li>Keep the page nearly chrome-free: header only, no pre-footer CTA band (it IS the CTA).</li>
+        <li>Web leads flow to Freshworks per the existing arthalearning.com pattern — tag to be decided at build time.</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ════════════════ LOG IN ════════════════ -->
+<section class="page-spec" id="login">
+  <div class="ps-head"><h3>Log In</h3><span class="ps-url">→ customer portal</span><span class="ps-badge keep">link only</span></div>
+  <p class="ps-job">Menu link straight to the existing customer portal. No page design — just consistent placement (right-most nav slot, quiet style so it never competes with Get Started).</p>
+</section>
+
+<!-- ════════════════ BUILD NOTES ════════════════ -->
+<h2><span class="num">04</span>Build notes for Claude Design</h2>
+<p class="h2-sub">Everything the build needs that isn't in the wireframes above.</p>
+<div class="tblwrap"><table>
+  <tr><th>Item</th><th>Detail</th></tr>
+  <tr><td>Platform</td><td>Astro, deployed directly (static-first; articles as Astro content collections in Markdown). No WordPress, no external CMS.</td></tr>
+  <tr><td>Demo Gallery data</td><td>Published Google Sheet CSV, reuse unchanged: <code>https://docs.google.com/spreadsheets/d/17NITTF-YO3ZN9cwUOqM9RkL-SAlxL9GQHyfDO77pQUk/gviz/tq?tqx=out:csv</code> — columns: Title, Description, YouTube URL, Category, Featured, Active.</td></tr>
+  <tr><td>Book-a-demo CTA target</td><td>HubSpot gated form (canonical for ALL demo-request CTAs): <code>https://5o8844.share-na3.hsforms.com/2r4yKU6mVQyOa6jfcklLUmg</code>. Never link /aidemos/.</td></tr>
+  <tr><td>Subscribe CTAs</td><td>Reuse the two existing Stripe checkout links from the current pricing page (monthly + annual).</td></tr>
+  <tr><td>Content reuse map</td><td>Reuse verbatim: FAQ (20 Q&amp;As, 3 groups) · Security page claims · Pricing plan details, guarantee, Stripe links · 4 testimonials · Demo Gallery page 1:1 · Privacy Policy · Terms &amp; Conditions · About · Contact. Reuse as base with rewrite pass: Digital Coach / Roleplay &amp; Simulations / Instant Feedback / Dynamic Scenarios → use-case pages. Retire: current home hero ("Transforming Learning with AI"), Apps/Custom-AI-Dev nav structure, any Starter-tier mention.</td></tr>
+  <tr><td>Redirects</td><td>301 old product-page URLs → matching /use-cases/ pages; keep /demos/, /faq/, /pricing/, /security/ URLs stable.</td></tr>
+  <tr><td>Evidence source</td><td>"Practice, Not Content" whitepaper + blog post: 94.6% confidence · 87% satisfaction · 60% unprompted "most valuable" · 6% median improvement from passive eLearning (Cochrane) · deployments at a large public university, a global security firm, a leading medical education provider. Whitepaper access is gated (Freshworks whitepaper_aiready flow).</td></tr>
+  <tr><td>Anonymized proof</td><td>No client logos anywhere. Descriptors only: "a large public university", "a global security firm", "a leading medical education provider", "a leading call center".</td></tr>
+  <tr><td>Patent language</td><td>Exact phrase to use: "patent-pending document reading process". Appears in: Home trust strip, Benefit #2 feature, Security pillar #1. Do not claim "patented".</td></tr>
+  <tr><td>Compliance guardrails</td><td>No SOC 2 or certification claims. No per-learner PII collection implied. Pricing shown is Business $500/mo / $4,800 per yr + custom Enterprise only.</td></tr>
+</table></div>
+
+<!-- ════════════════ MESSAGING MAP ════════════════ -->
+<h2><span class="num">05</span>Messaging map — ICP pain → where it's answered</h2>
+<p class="h2-sub">Traceability check: every pressing pain from the worksheet has a home on the site.</p>
+<div class="tblwrap"><table>
+  <tr><th>ICP</th><th>Pain (from worksheet)</th><th>Answered by</th></tr>
+  <tr><td>Corporate</td><td>Do more with less after downsizing</td><td>Home hero H1 · Corporate tile ("force multiplier") · Managed Services</td></tr>
+  <tr><td>Corporate</td><td>Cut through AI noise / trust accuracy</td><td>New FAQ group "How is this different?" · Benefit #2 · Security · whitepaper evidence</td></tr>
+  <tr><td>Corporate</td><td>Show innovation &amp; ROI to leadership</td><td>Buying Process "make the case" block · success metrics band · Learner Insights</td></tr>
+  <tr><td>Higher Ed</td><td>Do more with shrinking budgets, show value fast</td><td>Home metrics band · Pricing flat-price framing</td></tr>
+  <tr><td>Higher Ed</td><td>IT bottleneck, slow updates</td><td>Security "pass your IT review" · Buying Process step 3 · Benefit #2 (update docs, not SCORM)</td></tr>
+  <tr><td>Higher Ed</td><td>Support students in new ways</td><td>Use-case pages (AI Coaching) · Demo Gallery (Socratic Coach) · Home audience tile</td></tr>
+  <tr><td>Associations</td><td>Deliver more member value, look innovative to funders</td><td>Home audience tile · Demo Gallery · Articles</td></tr>
+  <tr><td>Associations</td><td>Justify grant/member funding with visible impact</td><td>Learner Insights on Pricing · Buying Process step 2 (grant cycles) · whitepaper stats</td></tr>
+  <tr><td>Associations</td><td>Adopt AI safely without tech skill or risk</td><td>Security page · FAQ (grounding/hallucinations) · Benefit #2 · patent-pending story</td></tr>
+</table></div>
+
+<!-- ════════════════ OPEN QUESTIONS ════════════════ -->
+<div class="open-q">
+  <h4>Remaining open items</h4>
+  <ol>
+    <li><b>Weekly interactions number:</b> the "N,NNN AIReady interactions every week" metric needs the real figure (portal analytics can supply it).</li>
+    <li><b>Industries-served list:</b> confirm which to name publicly (higher ed, medical education, security, aviation, associations, call centers?).</li>
+    <li><b>"A leading call center" descriptor:</b> confirm which engagement this refers to before using it.</li>
+    <li><b>Demo sheet fix:</b> give "Adaptive Tone Coach" its own description and video URL in the gallery sheet.</li>
+    <li><b>Customer portal URL:</b> supply the Log In destination for the nav link.</li>
+    <li><b>Dynamic Scenarios demos:</b> no gallery demo currently maps to this use-case page — embed one from YouTube or note "demo on request".</li>
+  </ol>
+</div>
+
+<p style="margin-top:40px; font-family:var(--mono); font-size:12px; color:var(--ink-3);">Resolved since v1: platform = Astro via Claude Design · no client logos (descriptors instead) · static H1 (no rotation) · Demo Gallery kept as-is · no free-trial step · articles live in the Astro repo.</p>
+</div>

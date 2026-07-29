@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#FFFFFF}a{color:#6321A4;text-decoration:none}a:hover{color:#4A0987}</style>
+</helmet>
+<div data-surface="marketing" style="font-family:'Rubik',system-ui,sans-serif;color:#1E052E">
+  <dc-import name="Site Nav" hint-size="100%,72px"></dc-import>
+
+  <div data-screen-label="Pricing hero" style="background:linear-gradient(135deg,#E5F7FF,#E5E8FF);padding:168px 32px 80px">
+    <div style="max-width:860px;margin:0 auto;text-align:center">
+      <p style="font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#4A0987;margin:0">Pricing</p>
+      <h1 style="font-size:52px;line-height:1.1;font-weight:700;letter-spacing:-0.5px;margin:12px 0 0;text-wrap:balance">Start building AI learning today. Scale when you're ready.</h1>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px">
+        <span style="display:inline-flex;align-items:center;gap:8px;background:#FFFFFF;border:1px solid #E2E4F3;border-radius:9999px;padding:8px 16px;font-size:14px">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4A0987" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>No token math</span>
+        <span style="display:inline-flex;align-items:center;gap:8px;background:#FFFFFF;border:1px solid #E2E4F3;border-radius:9999px;padding:8px 16px;font-size:14px">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4A0987" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>No meters</span>
+        <span style="display:inline-flex;align-items:center;gap:8px;background:#FFFFFF;border:1px solid #E2E4F3;border-radius:9999px;padding:8px 16px;font-size:14px">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4A0987" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>No surprises</span>
+      </div>
+    </div>
+  </div>
+
+  <div data-screen-label="Three steps" style="background:#FFFFFF;padding:80px 32px 40px">
+    <div style="max-width:1200px;margin:0 auto">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start">
+
+        <div style="background:#FFFFFF;border:2px solid #6321A4;border-radius:32px;padding:31px;box-shadow:0 12px 32px rgba(74,9,135,0.18);display:flex;flex-direction:column">
+          <span style="align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#FFFFFF;background:#6321A4;border-radius:9999px;padding:5px 14px;margin-bottom:20px">Most teams start here</span>
+          <div style="display:flex;align-items:center;gap:12px">
+            <span style="width:40px;height:40px;border-radius:50%;background:#4A0987;color:#FFFFFF;font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">1</span>
+            <span style="font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#4A0987">START HERE - AIREADY PLATFORM SUBSCRIPTION</span>
+          </div>
+          <h3 style="font-size:28px;font-weight:700;line-height:1.25;letter-spacing:-0.2px;margin:20px 0 0">Business</h3>
+          <p style="font-size:16px;line-height:1.55;margin:8px 0 0">The secure, grounded AI layer your interactions run on. Required for everything else on this page.</p>
+          <p style="font-size:44px;font-weight:700;letter-spacing:-0.4px;margin:20px 0 0;color:#6321A4">$4,800<span style="font-size:18px;font-weight:400;color:#1E052E">/year</span></p>
+          <p style="font-size:15px;margin:2px 0 0;color:#1E052E;opacity:0.75">or $500/month · save 20% annually</p>
+          <div style="display:flex;flex-direction:column;gap:11px;margin-top:24px">
+            <sc-for list="{{ businessOutcomes }}" as="f" hint-placeholder-count="4">
+              <span style="display:flex;align-items:flex-start;gap:10px;font-size:17px;font-weight:700;line-height:1.4">
+                <span style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#E5F7FF,#E5E8FF);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4A0987" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                </span>{{ f }}</span>
+            </sc-for>
+          </div>
+          <div style="background:linear-gradient(135deg,#E5F7FF,#E5E8FF);border-radius:16px;padding:18px;margin-top:24px">
+            <p style="font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#4A0987;margin:0">Platform includes</p>
+            <div style="display:flex;flex-direction:column;gap:6px;margin-top:10px">
+              <sc-for list="{{ platformFeatures }}" as="f" hint-placeholder-count="6">
+                <span style="font-size:15px;line-height:1.45">{{ f }}</span>
+              </sc-for>
+            </div>
+          </div>
+          <a href="Book a Demo.dc.html" style="display:inline-flex;align-items:center;justify-content:center;height:48px;border-radius:9999px;background:#6321A4;color:#FFFFFF;font-weight:700;font-size:15px;margin-top:24px;transition:transform 160ms cubic-bezier(0.16,1,0.3,1)" style-hover="transform:translateY(-1px);color:#FFFFFF" style-active="transform:scale(0.97)">Start subscription</a>
+          <p style="font-size:13px;text-align:center;margin:12px 0 0;color:#1E052E;opacity:0.7">Credit card or invoice accepted · first-month full refund</p>
+        </div>
+
+        <div style="background:#FFFFFF;border:1px solid #E2E4F3;border-radius:32px;padding:32px;display:flex;flex-direction:column">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span style="width:40px;height:40px;border-radius:50%;background:#E5E8FF;color:#4A0987;font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">2</span>
+            <span style="font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#4A0987">Layer on services — optional</span>
+          </div>
+          <h3 style="font-size:28px;font-weight:700;line-height:1.25;letter-spacing:-0.2px;margin:20px 0 0">Need experts? We’ll build it with you.</h3>
+          <p style="font-size:16px;line-height:1.55;margin:8px 0 0">Our team designs, builds, tests, and deploys custom interactions on top of your subscription.</p>
+          <p style="font-size:44px;font-weight:700;letter-spacing:-0.4px;margin:20px 0 0;color:#6321A4">$5,000<span style="font-size: 18px; font-weight: 400; color: rgb(30, 5, 46);">&nbsp;onwards</span></p>
+          <p style="font-size:15px;margin:2px 0 0;color:#1E052E;opacity:0.75">per custom interaction, scoped with you</p>
+          <div style="background:#FFF3D2;border-radius:16px;padding:18px;margin-top:20px">
+            <p style="font-size:17px;font-weight:700;line-height:1.35;margin:0;color:#603120">Requires an active subscription</p>
+            <p style="font-size:15px;line-height:1.5;margin:6px 0 0;color:#603120">Services sit on top of the platform — that's what keeps your content grounded and secure.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:9px;margin-top:20px">
+            <sc-for list="{{ serviceFeatures }}" as="f" hint-placeholder-count="6">
+              <span style="display:flex;align-items:flex-start;gap:9px;font-size:15px;line-height:1.45">
+                <span style="width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#E5F7FF,#E5E8FF);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#4A0987" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                </span>{{ f }}</span>
+            </sc-for>
+          </div>
+          <a href="Book a Demo.dc.html" style="display:inline-flex;align-items:center;justify-content:center;height:48px;border-radius:9999px;background:transparent;border:1.5px solid #6321A4;color:#6321A4;font-weight:700;font-size:15px;margin-top:24px;transition:transform 160ms cubic-bezier(0.16,1,0.3,1)" style-hover="transform:translateY(-1px)" style-active="transform:scale(0.97)">Talk to our experts</a>
+          <p style="font-size:13px;text-align:center;margin:12px 0 0;color:#1E052E;opacity:0.7">About 4 weeks for a standard build</p>
+        </div>        <div style="background:#FFFFFF;border:1px solid #E2E4F3;border-radius:32px;padding:32px;display:flex;flex-direction:column">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span style="width:40px;height:40px;border-radius:50%;background:#E5E8FF;color:#4A0987;font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">3</span>
+            <span style="font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#4A0987">Scale when you need to</span>
+          </div>
+          <h3 style="font-size:28px;font-weight:700;line-height:1.25;letter-spacing:-0.2px;margin:20px 0 0">Enterprise</h3>
+          <p style="font-size:16px;line-height:1.55;margin:8px 0 0">Separate AI environments for each business unit, all under one enterprise agreement.</p>
+          <p style="font-size:44px;font-weight:700;letter-spacing:-0.4px;margin:20px 0 0;color:#6321A4">Custom</p>
+          <p style="font-size:15px;margin:2px 0 0;color:#1E052E;opacity:0.75">volume licensing and terms</p>
+          <div style="background:linear-gradient(135deg,#E5F7FF,#E5E8FF);border-radius:16px;padding:18px;margin-top:20px">
+            <p style="font-size:17px;font-weight:700;line-height:1.35;margin:0">Scale AIReady across your organization</p>
+            <p style="font-size:15px;line-height:1.5;margin:6px 0 0">Business, plus the governance, administration, and support a multi-team rollout actually needs.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:9px;margin-top:20px">
+            <sc-for list="{{ enterpriseFeatures }}" as="f" hint-placeholder-count="6">
+              <span style="display:flex;align-items:flex-start;gap:9px;font-size:15px;line-height:1.45">
+                <span style="width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#E5F7FF,#E5E8FF);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#4A0987" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                </span>{{ f }}</span>
+            </sc-for>
+          </div>
+          <a href="Book a Demo.dc.html" style="display:inline-flex;align-items:center;justify-content:center;height:48px;border-radius:9999px;background:transparent;border:1.5px solid #6321A4;color:#6321A4;font-weight:700;font-size:15px;margin-top:24px;transition:transform 160ms cubic-bezier(0.16,1,0.3,1)" style-hover="transform:translateY(-1px)" style-active="transform:scale(0.97)">Talk to us about Enterprise</a>
+          <p style="font-size:13px;text-align:center;margin:12px 0 0;color:#1E052E;opacity:0.7">Procurement-friendly — PO, invoice, annual terms</p>
+        </div>
+
+
+      </div>
+
+    </div>
+  </div>
+
+  <div data-screen-label="Every subscription includes" style="background:linear-gradient(135deg,#E5F7FF,#E5E8FF);padding:64px 32px">
+    <div style="max-width:1200px;margin:0 auto">
+      <h2 style="font-size:32px;font-weight:700;line-height:1.2;letter-spacing:-0.3px;margin:0;text-align:center">Included with every subscription</h2>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px">
+        <sc-for list="{{ everyIncludes }}" as="i" hint-placeholder-count="5">
+          <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px">
+            <span style="width:48px;height:48px;border-radius:16px;background:#FFFFFF;display:inline-flex;align-items:center;justify-content:center">{{ i.icon }}</span>
+            <span style="display:block;font-size:17px;font-weight:700;line-height:1.35">{{ i.title }}</span>
+            <span style="display:block;font-size:15px;line-height:1.5">{{ i.body }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <div data-screen-label="Pricing FAQs" style="background:#FFFFFF;padding:40px 32px 96px">
+    <div style="max-width:1040px;margin:0 auto">
+      <h2 style="font-size:32px;font-weight:700;line-height:1.2;letter-spacing:-0.3px;margin:0">AIReady pricing questions, answered</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px">
+        <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="6">
+          <div style="background:linear-gradient(135deg,#E5F7FF,#E5E8FF);border-radius:16px;padding:20px">
+            <h3 style="font-size:17px;font-weight:700;line-height:1.4;margin:0">{{ f.q }}</h3>
+            <p style="font-size:15px;line-height:1.5;margin:8px 0 0">{{ f.a }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <dc-import name="Site Footer" hint-size="100%,560px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() {
+    const ld = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: this.faqs().map(f => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a }
+      }))
+    };
+    let el = document.getElementById('faq-schema');
+    if (!el) {
+      el = document.createElement('script');
+      el.type = 'application/ld+json';
+      el.id = 'faq-schema';
+      document.head.appendChild(el);
+    }
+    el.textContent = JSON.stringify(ld);
+  }
+  faqs() {
+    return [
+      { q: 'How much does AIReady cost?', a: 'The AIReady platform subscription is $4,800 per year, or $500 per month — a flat price with unlimited learner usage and no per-learner fees. Enterprise pricing is custom, and optional custom-built interactions start at $5,000 each.' },
+      { q: 'Can we build our own AI interactions with AIReady?', a: 'Yes. Every subscription includes portal access, a starter Articulate Storyline file, and two onboarding calls — if you can build a Storyline or Rise course, you can build with AIReady. No coding or AI expertise is required.' },
+      { q: 'Can Artha Learning build AI interactions for us?', a: 'Yes. Custom builds start at $5,000 per interaction and include learning strategy, prompt design, document grounding, custom interface, testing, and deployment — about 4 weeks for a standard build. Custom builds run on top of an active AIReady platform subscription.' },
+      { q: 'Does AIReady offer enterprise licensing?', a: 'Yes. AIReady Enterprise gives each business unit its own separate AI environment under a single enterprise agreement, with volume licensing, governance and admin controls, priority support, custom onboarding, and procurement-friendly terms (PO, invoice, annual).' },
+      { q: 'What does unlimited AI usage mean in AIReady?', a: 'Unlimited AI usage for learning means you can deploy AIReady across as many courses, modules, and learners as you need with no per-learner fees, no token math, and no usage meters — subject to fair use and our terms. ' },
+      { q: 'Is there a free trial or refund?', a: 'Instead of a trial, AIReady includes a first-month full refund, no questions asked. You can also watch real interactions in the demo gallery or request a live demo of your own kind of content before you buy.' },
+      { q: 'How does AIReady pricing compare to a content library?', a: 'A 100-seat generic content library typically runs about $35,000–$50,000 per year. The AIReady platform is $4,800 per year and works on your existing content, so cost does not scale with headcount.' },
+      { q: 'Can we pay by invoice or purchase order?', a: 'Yes. Both the Business subscription and Enterprise agreements support credit card, invoice, purchase orders, and annual terms.' }
+    ];
+  }
+  renderVals() {
+    const e = React.createElement;
+    const ic = (paths) => e('svg', { width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', stroke: '#4A0987', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' }, paths.map((d, i) => e('path', { key: i, d })));
+    return {
+      faqs: this.faqs(),
+      businessOutcomes: [
+        'Unlimited learner usage',
+        'Build unlimited AI learning experiences',
+        'No per-user pricing',
+        'Secure AI platform'
+      ],
+      platformFeatures: [
+        'Starter Storyline file · portal access and your unique key',
+        'Document grounding (RAG) up to 512MB',
+        'Learner Insights analytics',
+        '2 onboarding calls with our team',
+        'Support with a 2-day SLA'
+      ],
+      everyIncludes: [
+        { title: 'Unlimited learner usage', body: 'No per-learner fees, no token math.', icon: ic(['M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2', 'M22 21v-2a4 4 0 0 0-3-3.87', 'M16 3.13a4 4 0 0 1 0 7.75', 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z']) },
+        { title: 'Secure AI platform', body: 'Encrypted, isolated, never used to train public models.', icon: ic(['M19 11H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2z', 'M7 11V7a5 5 0 0 1 10 0v4']) },
+        { title: 'Analytics', body: 'Learner Insights on every interaction.', icon: ic(['M3 3v16a2 2 0 0 0 2 2h16', 'M7 16v-5', 'M12 16V8', 'M17 16v-3']) },
+        { title: 'Document grounding', body: 'Answers come from your approved content.', icon: ic(['M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z', 'M14 2v4a2 2 0 0 0 2 2h4', 'M16 13H8', 'M16 17H8']) },
+        { title: 'Human onboarding', body: 'Real people, two calls, 2-day support SLA.', icon: ic(['M7.9 20A9 9 0 1 0 4 16.1L2 22Z']) }
+      ],
+      enterpriseFeatures: [
+        'Separate AI environments per business unit',
+        'Enterprise LLM option — or bring your own',
+        'One enterprise agreement, volume licensing',
+        'Governance and admin controls across teams',
+        'Priority support',
+        'Custom onboarding for each team',
+        'Security review support and custom terms'
+      ],
+      serviceFeatures: [
+        'Learning strategy and interaction design',
+        'Prompt design and AI behavior shaping',
+        'Document integration and grounding',
+        'Custom interface and deployment',
+        'Testing, edge cases, and iteration',
+        'Roleplays, coaches, evaluations, or something new'
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

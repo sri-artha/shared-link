@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#FFFFFF}a{color:#6321A4;text-decoration:none}a:hover{color:#4A0987}</style>
+</helmet>
+<div data-surface="marketing" style="font-family:'Rubik',system-ui,sans-serif;color:#1E052E">
+  <dc-import name="Site Nav" hint-size="100%,72px"></dc-import>
+
+  <div data-screen-label="Articles hero" style="background:linear-gradient(135deg,#E5F7FF,#E5E8FF);padding:168px 32px 64px">
+    <div style="max-width:960px;margin:0 auto">
+      <p style="font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#4A0987;margin:0">Articles</p>
+      <h1 style="font-size:52px;line-height:1.1;font-weight:700;letter-spacing:-0.5px;margin:12px 0 0;text-wrap:balance">Ideas, evidence, and how-tos</h1>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:28px">
+        <sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
+          <button onClick="{{ f.pick }}" style="height:36px;padding:0 18px;border-radius:9999px;border:1px solid {{ f.border }};background:{{ f.bg }};color:{{ f.color }};font:700 13px 'Rubik',sans-serif;cursor:pointer;transition:transform 160ms cubic-bezier(0.16,1,0.3,1)" style-active="transform:scale(0.97)">{{ f.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <div data-screen-label="Article index" style="background:#FFFFFF;padding:64px 32px 96px">
+    <div style="max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <sc-for list="{{ visibleArticles }}" as="a" hint-placeholder-count="4">
+        <a href="#" style="display:flex;flex-direction:column;background:#FFFFFF;border:1px solid #E2E4F3;border-radius:24px;padding:24px;color:#1E052E;transition:transform 160ms cubic-bezier(0.16,1,0.3,1)" style-hover="transform:translateY(-2px);color:#1E052E" style-active="transform:scale(0.97)">
+          <span style="align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#4A0987;background:#E5E8FF;border-radius:9999px;padding:4px 12px">{{ a.cat }}</span>
+          <p style="font-size:20px;font-weight:700;line-height:1.3;margin:14px 0 6px">{{ a.title }}</p>
+          <p style="font-size:15px;line-height:1.5;margin:0;opacity:0.85">{{ a.blurb }}</p>
+          <p style="font-size:14px;font-weight:700;margin:14px 0 0;color:#6321A4">{{ a.cta }} →</p>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+
+  <dc-import name="Site Footer" hint-size="100%,640px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { filter: 'All' };
+  articles = [
+    { cat: 'Evidence & research', title: 'Practice, Not Content', blurb: 'The evidence for AI coaching — outcomes from three production deployments. Read the post, or get the full whitepaper.', cta: 'Read + get the whitepaper' },
+    { cat: 'Responsible AI & security', title: 'The Responsible AI Framework', blurb: 'The five-layer accountability stack: source integrity, human oversight, data stewardship, transparency, governance.', cta: 'Read the framework' },
+    { cat: 'Product updates', title: 'Model update: GPT-5.4 Mini', blurb: 'What changed under the hood, and what to spot-check in your live interactions.', cta: 'Read the update' },
+    { cat: 'Tutorials & how-to', title: 'Build a feedback bot', blurb: 'A FeedbackReady walkthrough for Storyline and Rise — from rubric to live bot.', cta: 'Follow the tutorial' }
+  ];
+  renderVals() {
+    const cats = ['All', 'Evidence & research', 'Responsible AI & security', 'Product updates', 'Tutorials & how-to'];
+    const filters = cats.map(label => {
+      const on = this.state.filter === label;
+      return {
+        label,
+        pick: () => this.setState({ filter: label }),
+        bg: on ? '#1E052E' : '#FFFFFF',
+        color: on ? '#FFFFFF' : '#1E052E',
+        border: on ? '#1E052E' : '#E2E4F3'
+      };
+    });
+    const visibleArticles = this.state.filter === 'All' ? this.articles : this.articles.filter(a => a.cat === this.state.filter);
+    return { filters, visibleArticles };
+  }
+}
+</script>
+</body>
+</html>

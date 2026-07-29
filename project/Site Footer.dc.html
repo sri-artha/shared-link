@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#6321A4;text-decoration:none}a:hover{color:#4A0987}</style>
+</helmet>
+<div style="font-family:'Rubik',system-ui,sans-serif">
+  <sc-if value="{{ showBand }}" hint-placeholder-val="{{ true }}">
+    <div style="background:#4A0987;padding:40px 32px">
+      <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+        <p style="font-size:24px;font-weight:700;line-height:1.25;letter-spacing:-0.2px;margin:0;color:#FFFFFF;flex:1;min-width:280px">See AIReady in action</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a href="Demo Gallery.dc.html" style="display:inline-flex;align-items:center;height:44px;padding:0 24px;border-radius:9999px;background:#FFFFFF;color:#1E052E;font-weight:700;font-size:14px;transition:transform 160ms cubic-bezier(0.16,1,0.3,1)" style-hover="transform:translateY(-1px);color:#1E052E" style-active="transform:scale(0.97)">Get Inspired</a>
+          <a href="Book a Demo.dc.html" style="display:inline-flex;align-items:center;height:44px;padding:0 24px;border-radius:9999px;border:1.5px solid #D3D7F8;color:#D3D7F8;font-weight:700;font-size:14px;transition:transform 160ms cubic-bezier(0.16,1,0.3,1)" style-hover="transform:translateY(-1px);color:#FFFFFF" style-active="transform:scale(0.97)">Book a Demo</a>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+  <div style="background:#1E052E;padding:64px 32px 40px">
+    <div style="max-width:1200px;margin:0 auto">
+      <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:40px">
+        <div>
+          <img src="assets/aiready-logo-white.png" alt="AIReady" style="height:28px;display:block">
+          <p style="font-size:14px;line-height:1.45;color:#D3D7F8;margin:16px 0 0;max-width:26em">Create eLearning with AI, quickly. An Artha Learning product.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <p style="font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#D3D7F8;margin:0 0 4px;opacity:0.7">Explore</p>
+          <a href="Home.dc.html" style="font-size:14px;color:#D3D7F8" style-hover="color:#FFFFFF">Home</a>
+          <a href="Demo Gallery.dc.html" style="font-size:14px;color:#D3D7F8" style-hover="color:#FFFFFF">Demo gallery</a>
+          <a href="Resources.dc.html" style="font-size:14px;color:#D3D7F8" style-hover="color:#FFFFFF">Resources</a>
+          <a href="FAQ.dc.html" style="font-size:14px;color:#D3D7F8" style-hover="color:#FFFFFF">FAQ</a>
+          <a href="Pricing.dc.html" style="font-size:14px;color:#D3D7F8" style-hover="color:#FFFFFF">Pricing</a>
+          <a href="About Us.dc.html" style="font-size:14px;color:#D3D7F8" style-hover="color:#FFFFFF">About us</a>
+          <a href="Book a Demo.dc.html" style="font-size:14px;color:#D3D7F8" style-hover="color:#FFFFFF">Book a Demo</a>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <p style="font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#D3D7F8;margin:0 0 4px;opacity:0.7">Use cases</p>
+          <a href="Use Cases.dc.html#coaching" style="font-size:14px;color:#D3D7F8" style-hover="color:#FFFFFF">AI coaching &amp; learner support</a>
+          <a href="Use Cases.dc.html#roleplay" style="font-size:14px;color:#D3D7F8" style-hover="color:#FFFFFF">Roleplay &amp; conversational practice</a>
+          <a href="Use Cases.dc.html#feedback" style="font-size:14px;color:#D3D7F8" style-hover="color:#FFFFFF">Instant feedback &amp; assessment</a>
+          <a href="Use Cases.dc.html#documents" style="font-size:14px;color:#D3D7F8" style-hover="color:#FFFFFF">Document &amp; policy support</a>
+          <a href="Use Cases.dc.html#scenarios" style="font-size:14px;color:#D3D7F8" style-hover="color:#FFFFFF">Dynamic scenarios</a>
+          <a href="Use Cases.dc.html#custom" style="font-size:14px;color:#D3D7F8" style-hover="color:#FFFFFF">Custom AI learning experiences</a>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <p style="font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#D3D7F8;margin:0 0 4px;opacity:0.7">Company</p>
+          <a href="About Us.dc.html" style="font-size:14px;color:#D3D7F8" style-hover="color:#FFFFFF">About us</a>
+          <a href="#" style="font-size:14px;color:#D3D7F8" style-hover="color:#FFFFFF">Contact</a>
+          <a href="Security.dc.html" style="font-size:14px;color:#D3D7F8" style-hover="color:#FFFFFF">Security one-pager (PDF)</a>
+          <a href="#" style="font-size:14px;color:#D3D7F8" style-hover="color:#FFFFFF">Privacy policy</a>
+          <a href="#" style="font-size:14px;color:#D3D7F8" style-hover="color:#FFFFFF">Terms &amp; conditions</a>
+          <a href="#" style="font-size:14px;color:#D3D7F8" style-hover="color:#FFFFFF">LinkedIn · YouTube</a>
+        </div>
+      </div>
+      <p style="font-size:12px;color:#D3D7F8;opacity:0.6;margin:48px 0 0;border-top:1px solid rgba(211,215,248,0.18);padding-top:24px">© 2026 Artha Learning Inc. · AIReady</p>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1280, &quot;height&quot;: 560}, &quot;showCtaBand&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;}}">
+class Component extends DCLogic {
+  renderVals() { return { showBand: this.props.showCtaBand ?? true }; }
+}
+</script>
+</body>
+</html>

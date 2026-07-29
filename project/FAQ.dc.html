@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#FFFFFF}a{color:#6321A4;text-decoration:none}a:hover{color:#4A0987}</style>
+</helmet>
+<div data-surface="marketing" style="font-family:'Rubik',system-ui,sans-serif;color:#1E052E">
+  <dc-import name="Site Nav" hint-size="100%,72px"></dc-import>
+
+  <div data-screen-label="FAQ hero" style="background:linear-gradient(135deg,#E5F7FF,#E5E8FF);padding:168px 32px 64px">
+    <div style="max-width:820px;margin:0 auto;text-align:center">
+      <p style="font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#4A0987;margin:0">FAQ</p>
+      <h1 style="font-size:52px;line-height:1.1;font-weight:700;letter-spacing:-0.5px;margin:12px 0 0">Frequently Answered <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#6321A4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-4px;margin:0 2px"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><path d="M9 9h.01"></path><path d="M15 9h.01"></path></svg> Questions</h1>
+      <p style="font-size:20px;line-height:1.5;margin:16px 0 0">And if yours isn't here — support is just an email away.</p>
+    </div>
+  </div>
+
+  <div data-screen-label="FAQ groups" style="background:#FFFFFF;padding:72px 32px 96px">
+    <div style="max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
+      <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+        <div>
+          <h2 style="font-size:24px;font-weight:700;line-height:1.25;letter-spacing:-0.2px;margin:0 0 16px">{{ g.name }}</h2>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="4">
+              <div style="border:1px solid #E2E4F3;border-radius:16px;overflow:hidden;background:#FFFFFF">
+                <button onClick="{{ it.toggle }}" style="display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:16px 20px;background:transparent;border:0;cursor:pointer;font:700 16px/1.4 'Rubik',sans-serif;color:#1E052E;text-align:left" style-hover="background:#E5E8FF">
+                  {{ it.q }}
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4A0987" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;transform:{{ it.chev }};transition:transform 240ms cubic-bezier(0.16,1,0.3,1)"><path d="m6 9 6 6 6-6"></path></svg>
+                </button>
+                <sc-if value="{{ it.open }}" hint-placeholder-val="{{ false }}">
+                  <p style="font-size:15.5px;line-height:1.55;margin:0;padding:0 20px 18px;color:#1E052E">{{ it.a }}</p>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+      <p style="font-size:15px;line-height:1.5;margin:0;color:#1E052E;opacity:0.8">Still have a question? <a href="mailto:aiready@arthalearning.com" style="font-weight:700">Email us</a> — or see <a href="Pricing.dc.html" style="font-weight:700">pricing</a> and the <a href="Resources.dc.html" style="font-weight:700">buyer resources</a>.</p>
+    </div>
+  </div>
+
+  <dc-import name="Site Footer" hint-size="100%,640px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { open: 'g0-0' };
+  data = [
+    { name: 'About AIReady', items: [
+      { q: 'What is AIReady?', a: 'AIReady lets you add real-time AI interactions — coaches, roleplays, feedback, document Q&A — to your eLearning. Interactions are grounded in your approved content and drop into Storyline, Rise, SCORM packages, or any web-based course.' },
+      { q: 'Does it work with our LMS?', a: 'Yes. AIReady embeds as SCORM or HTML5, so it works anywhere your current courses do — no integration project and nothing for IT to install.' },
+      { q: 'How is learner privacy handled?', a: 'No personal information is required. We recommend pseudonymous learner IDs, log minimally by default, and delete AI query data within 30 days.' },
+      { q: 'Is it accessible?', a: 'Interactions are built to WCAG guidelines — keyboard navigable, screen-reader friendly, with visible focus states.' },
+      { q: 'What languages does it support?', a: 'AIReady converses in the major languages supported by the underlying models. Tell us your target languages and we\u2019ll confirm coverage.' },
+      { q: 'What are the technical requirements?', a: 'A modern browser. That\u2019s it — interactions run inside your existing course, over encrypted connections.' }
+    ]},
+    { name: 'Turnkey solutions', items: [
+      { q: 'Do we need AI expertise?', a: 'No. Our team handles interaction design, prompt engineering, grounding, and testing. You bring the content and the goal.' },
+      { q: 'How long does a build take?', a: 'About 4 weeks for a standard turnkey build, from kickoff to live in your course.' },
+      { q: 'What\u2019s included?', a: 'Learning strategy, bot design, document integration, interface, deployment, and testing — plus iteration after launch.' },
+      { q: 'What do we provide?', a: 'Your source documents, a point of contact, and feedback during testing. We handle the rest.' }
+    ]},
+    { name: 'Business subscription', items: [
+      { q: 'What does the subscription include?', a: 'Your unique key, portal access, a starter Storyline file, unlimited modules and usage within fair use, Learner Insights, and document grounding up to 512MB.' },
+      { q: 'What skill level do I need?', a: 'If you can build a Storyline or Rise course, you can use AIReady. The starter file and three onboarding calls get you moving fast.' },
+      { q: 'Which authoring tools are compatible?', a: 'Articulate Storyline and Rise out of the box, plus anything that can embed HTML5 or SCORM — including most modern authoring tools.' },
+      { q: 'What support do we get?', a: 'Real humans, with a 2-day SLA. Three onboarding calls are included with every subscription.' },
+      { q: 'Does it support AI audio?', a: 'Yes — spoken interactions are available for roleplay and coaching use cases.' }
+    ]},
+    { name: 'Buying AIReady', items: [
+      { q: 'How does buying work?', a: 'Two paths. Business is a $4,800/year subscription you can start today by credit card or invoice. Enterprise is a custom turnkey build scoped with our team and purchased through your normal procurement process — PO, invoice, annual terms.' },
+      { q: 'Can we pay by invoice instead of credit card?', a: 'Yes. Both plans support invoicing, POs, and annual terms — whatever your finance team needs.' },
+      { q: 'What if it isn\u2019t right for us?', a: 'First-month full refund, no questions asked. Email us within your first month and we refund it in full.' },
+      { q: 'Who owns what we build?', a: 'You do. Your content stays yours, and the interactions built on it are yours to keep, edit, and deploy.' },
+      { q: 'Do we need to involve IT or procurement?', a: 'Rarely for Business — AIReady drops into your existing courses as SCORM, so there\u2019s no integration project. IT usually just wants the security one-pager, which you can hand over from the Resources page.' },
+      { q: 'How long until we\u2019re live?', a: 'Business subscribers are building within days, with three onboarding calls included. Standard turnkey builds go live in about 4 weeks.' },
+      { q: 'Can we start small and expand later?', a: 'Yes — most teams scope one high-visibility use case first. Many start self-serve and bring us in for a turnkey build later; your subscription credits toward the engagement.' },
+      { q: 'How do we make the case internally?', a: 'The whitepaper evidence, Learner Insights data, and flat pricing (versus per-seat platforms) do most of the work. Ask us for the business case template and strategic planning guide on the Resources page.' }
+    ]},
+    { name: 'How is this different?', items: [
+      { q: 'Our LMS has an AI feature — isn\u2019t this the same?', a: 'LMS AI features are generic layers over the whole platform. AIReady interactions are purpose-built for one learning moment, grounded only in the documents you choose, and designed by learning professionals — not another autocomplete in a sidebar.' },
+      { q: 'How is it different from LinkedIn Learning\u2019s roleplay?', a: 'Off-the-shelf roleplay practices generic scenarios on generic content. AIReady practices your scenarios on your policies, products, and edge cases — the conversations your people actually have.' },
+      { q: 'What about Articulate\u2019s AI assistant?', a: 'Articulate\u2019s AI helps authors write courses faster. AIReady faces the learner — live coaching, practice, and feedback inside the course after it ships. They\u2019re complementary, not competitors.' },
+      { q: 'Couldn\u2019t our IT team build this?', a: 'They could build a chatbot. AIReady is a learning product: interaction design, rubric-driven feedback, grounding that reduces hallucinations, and years of learning-science practice — live in weeks, not quarters, with no maintenance burden on IT.' },
+      { q: 'Why not just use ChatGPT?', a: 'ChatGPT doesn\u2019t know your content, can\u2019t live inside your course, keeps no learner insights, and gives you no control over behavior or data. AIReady is grounded, embedded, measurable — and your content never trains public models.' }
+    ]}
+  ];
+  renderVals() {
+    const groups = this.data.map((g, gi) => ({
+      name: g.name,
+      items: g.items.map((it, ii) => {
+        const key = 'g' + gi + '-' + ii;
+        const open = this.state.open === key;
+        return { q: it.q, a: it.a, open, chev: open ? 'rotate(180deg)' : 'rotate(0deg)', toggle: () => this.setState({ open: open ? null : key }) };
+      })
+    }));
+    return { groups };
+  }
+}
+</script>
+</body>
+</html>

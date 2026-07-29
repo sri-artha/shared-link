@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#FFFFFF}a{color:#6321A4;text-decoration:none}a:hover{color:#4A0987}</style>
+</helmet>
+<div data-surface="marketing" style="font-family:'Rubik',system-ui,sans-serif;color:#1E052E">
+  <dc-import name="Site Nav" hint-size="100%,72px"></dc-import>
+
+  <div data-screen-label="Security hero" style="background:linear-gradient(135deg,#E5F7FF,#E5E8FF);padding:168px 32px 80px">
+    <div style="max-width:820px;margin:0 auto;text-align:center">
+      <p style="font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#4A0987;margin:0">Security &amp; data privacy</p>
+      <h1 style="font-size:52px;line-height:1.1;font-weight:700;letter-spacing:-0.5px;margin:12px 0 0;text-wrap:balance">AIReady security and data privacy</h1>
+      <p style="font-size:20px;line-height:1.5;font-weight:700;margin:16px 0 0;color:#4A0987">Built for trust, transparency, and enterprise-grade protection.</p>
+      <p style="font-size:20px;line-height:1.5;margin:12px 0 0">AIReady integrates AI-powered learning experiences into your existing LMS and authoring tools while protecting your organization's data, learners, and IP.</p>
+    </div>
+  </div>
+
+  <div data-screen-label="Why organizations trust AIReady" style="background:#FFFFFF;padding:80px 32px">
+    <div style="max-width:1200px;margin:0 auto">
+      <h2 style="font-size:44px;font-weight:700;line-height:1.12;letter-spacing:-0.4px;margin:0;text-align:center;text-wrap:balance">Why organizations trust AIReady</h2>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:48px">
+        <div style="background:#FFFFFF;border:1px solid #E2E4F3;border-radius:24px;padding:24px;box-shadow:0 12px 32px rgba(74,9,135,0.18)">
+          <span style="width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#AAF5FF,#C2A6F1);display:inline-flex;align-items:center;justify-content:center">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4A0987" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 11H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2z"></path><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          </span>
+          <h4 style="font-size:24px;font-weight:700;line-height:1.25;letter-spacing:-0.2px;margin:16px 0 8px">Your data stays yours, always</h4>
+          <p style="font-size:16px;line-height:1.55;margin:0 0 14px">Your proprietary content is your advantage. AIReady is designed to preserve data sovereignty.</p>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <sc-for list="{{ sovereignty }}" as="p" hint-placeholder-count="4">
+              <span style="display:flex;align-items:flex-start;gap:9px;font-size:16px;line-height:1.5">
+                <span style="width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#E5F7FF,#E5E8FF);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:3px">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#4A0987" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                </span><span><b>{{ p.term }}</b>: {{ p.body }}</span></span>
+            </sc-for>
+          </div>
+        </div>
+        <div style="background:#FFFFFF;border:1px solid #E2E4F3;border-radius:24px;padding:24px">
+          <span style="width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#E5F7FF,#E5E8FF);display:inline-flex;align-items:center;justify-content:center">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4A0987" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"></path><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+          </span>
+          <h4 style="font-size:24px;font-weight:700;line-height:1.25;letter-spacing:-0.2px;margin:16px 0 8px">Data residency and processing</h4>
+          <p style="font-size:16px;line-height:1.55;margin:0 0 14px">We separate <b>where data is stored</b> from <b>where inference is processed</b>.</p>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <sc-for list="{{ residency }}" as="p" hint-placeholder-count="3">
+              <span style="display:flex;align-items:flex-start;gap:9px;font-size:16px;line-height:1.5">
+                <span style="width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#E5F7FF,#E5E8FF);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:3px">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#4A0987" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                </span><span><b>{{ p.term }}</b>: {{ p.body }}</span></span>
+            </sc-for>
+          </div>
+        </div>
+        <div style="background:#FFFFFF;border:1px solid #E2E4F3;border-radius:24px;padding:24px">
+          <span style="width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#E5F7FF,#E5E8FF);display:inline-flex;align-items:center;justify-content:center">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4A0987" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          </span>
+          <h4 style="font-size:24px;font-weight:700;line-height:1.25;letter-spacing:-0.2px;margin:16px 0 8px">Multi-layer security protection</h4>
+          <p style="font-size:16px;line-height:1.55;margin:0 0 14px">Defense-in-depth, from your LMS to our API.</p>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <sc-for list="{{ layers }}" as="p" hint-placeholder-count="3">
+              <span style="display:flex;align-items:flex-start;gap:9px;font-size:16px;line-height:1.5">
+                <span style="width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#E5F7FF,#E5E8FF);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:3px">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#4A0987" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                </span><span><b>{{ p.term }}</b>: {{ p.body }}</span></span>
+            </sc-for>
+          </div>
+        </div>
+        <div style="background:#FFFFFF;border:1px solid #E2E4F3;border-radius:24px;padding:24px">
+          <span style="width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#E5F7FF,#E5E8FF);display:inline-flex;align-items:center;justify-content:center">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4A0987" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"></path><path d="m21 2-9.6 9.6"></path><path d="M7.5 21.5a4.95 4.95 0 1 0-7-7 4.95 4.95 0 0 0 7 7z"></path></svg>
+          </span>
+          <h4 style="font-size:24px;font-weight:700;line-height:1.25;letter-spacing:-0.2px;margin:16px 0 8px">Secure access controls</h4>
+          <p style="font-size:16px;line-height:1.55;margin:0 0 14px">Practical controls that reduce real-world risk.</p>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <sc-for list="{{ access }}" as="p" hint-placeholder-count="2">
+              <span style="display:flex;align-items:flex-start;gap:9px;font-size:16px;line-height:1.5">
+                <span style="width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#E5F7FF,#E5E8FF);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:3px">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#4A0987" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                </span><span><b>{{ p.term }}</b>: {{ p.body }}</span></span>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div data-screen-label="Technical controls" style="background:linear-gradient(135deg,#E5F7FF,#E5E8FF);padding:80px 32px">
+    <div style="max-width:1200px;margin:0 auto">
+      <h2 style="font-size:44px;font-weight:700;line-height:1.12;letter-spacing:-0.4px;margin:0;text-align:center;text-wrap:balance">Technical controls and transparency</h2>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:48px">
+        <div style="background:#FFFFFF;border:1px solid #E2E4F3;border-radius:24px;padding:24px">
+          <span style="width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#E5F7FF,#E5E8FF);display:inline-flex;align-items:center;justify-content:center">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4A0987" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+          </span>
+          <h4 style="font-size:24px;font-weight:700;line-height:1.25;letter-spacing:-0.2px;margin:16px 0 12px">Logging and retention</h4>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <sc-for list="{{ logging }}" as="p" hint-placeholder-count="2">
+              <span style="display:flex;align-items:flex-start;gap:9px;font-size:16px;line-height:1.5">
+                <span style="width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#E5F7FF,#E5E8FF);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:3px">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#4A0987" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                </span><span><b>{{ p.term }}</b>: {{ p.body }}</span></span>
+            </sc-for>
+          </div>
+        </div>
+        <div style="background:#FFFFFF;border:1px solid #E2E4F3;border-radius:24px;padding:24px">
+          <span style="width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#E5F7FF,#E5E8FF);display:inline-flex;align-items:center;justify-content:center">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4A0987" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"></path><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path></svg>
+          </span>
+          <h4 style="font-size:24px;font-weight:700;line-height:1.25;letter-spacing:-0.2px;margin:16px 0 12px">Learner privacy and PII</h4>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <sc-for list="{{ privacy }}" as="p" hint-placeholder-count="3">
+              <span style="display:flex;align-items:flex-start;gap:9px;font-size:16px;line-height:1.5">
+                <span style="width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#E5F7FF,#E5E8FF);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:3px">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#4A0987" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                </span><span><b>{{ p.term }}</b>: {{ p.body }}</span></span>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div data-screen-label="Ready to move forward" style="background:#FFFFFF;padding:80px 32px">
+    <div style="max-width:1040px;margin:0 auto">
+      <h2 style="font-size:32px;font-weight:700;line-height:1.2;letter-spacing:-0.3px;margin:0;text-align:center">Ready to move forward?</h2>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:32px">
+        <div style="background:#FFFFFF;border:1px solid #E2E4F3;border-radius:24px;padding:24px;display:flex;flex-direction:column;align-items:flex-start">
+          <h4 style="font-size:24px;font-weight:700;line-height:1.25;letter-spacing:-0.2px;margin:0 0 8px">Have more questions?</h4>
+          <p style="font-size:16px;line-height:1.55;margin:0 0 20px">Reach out to our security team to schedule a call or ask specific technical questions.</p>
+          <a href="mailto:aiready@arthalearning.com?subject=Security%20Question" style="display:inline-flex;align-items:center;height:48px;padding:0 28px;border-radius:9999px;background:#6321A4;color:#FFFFFF;font-weight:700;font-size:15px;margin-top:auto;transition:transform 160ms cubic-bezier(0.16,1,0.3,1)" style-hover="transform:translateY(-1px);color:#FFFFFF" style-active="transform:scale(0.97)">Email security team</a>
+        </div>
+        <div style="background:#FFFFFF;border:1px solid #E2E4F3;border-radius:24px;padding:24px;display:flex;flex-direction:column;align-items:flex-start">
+          <h4 style="font-size:24px;font-weight:700;line-height:1.25;letter-spacing:-0.2px;margin:0 0 8px">Need a summary?</h4>
+          <p style="font-size:16px;line-height:1.55;margin:0 0 20px">Download our one-page security overview to share with your internal stakeholders.</p>
+          <a href="https://aiforlnd.com/wp-content/uploads/2026/02/AIReady-Security-Data-Privacy-One-Pager.pdf" target="_blank" style="display:inline-flex;align-items:center;height:48px;padding:0 28px;border-radius:9999px;border:1.5px solid #6321A4;color:#6321A4;font-weight:700;font-size:15px;margin-top:auto;transition:transform 160ms cubic-bezier(0.16,1,0.3,1)" style-hover="transform:translateY(-1px)" style-active="transform:scale(0.97)">Download one-pager (PDF)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <dc-import name="Site Footer" hint-size="100%,560px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      sovereignty: [
+        { term: 'No AI model training', body: 'Your content is used only to generate responses for your organization. AIReady does not use your documents, prompts, or conversations to train models.' },
+        { term: 'Contractual protections', body: 'Our AI providers are contractually restricted from using your data for model training.' },
+        { term: 'Purpose limitation', body: 'We process only what\u2019s needed to fulfill the learning request, not to build datasets.' },
+        { term: 'Automatic deletion', body: 'All AI query data is deleted from our AI provider systems within 30 days, ensuring confidentiality and minimal data retention.' }
+      ],
+      residency: [
+        { term: 'Storage (US-only)', body: 'Customer documents and platform data are stored on Amazon Web Services infrastructure in the United States.' },
+        { term: 'Inference (US by default)', body: 'AI inference requests are routed to US-based enterprise-grade AI models.' },
+        { term: 'Non-US processing (by exception)', body: 'We do not change processing regions unless a customer explicitly requests it and it is intentionally configured.' }
+      ],
+      layers: [
+        { term: 'Encryption in transit', body: 'TLS 1.2+ for all requests.' },
+        { term: 'Encryption at rest', body: 'Data encrypted using AWS KMS.' },
+        { term: 'Tenant isolation', body: 'Each organization\u2019s data is logically isolated in our multi-tenant environment to prevent cross-client access.' }
+      ],
+      access: [
+        { term: 'Unique API keys', body: 'Required for all access to AIReady.' },
+        { term: 'Multi-domain allow-listing', body: 'Restrict requests to approved domains (LMS, staging, review tools). Requests from unapproved origins are blocked to reduce key misuse.' }
+      ],
+      logging: [
+        { term: 'Minimal by default', body: 'We retain only what\u2019s required for operations and billing by default.' },
+        { term: 'Configurable audit posture', body: 'Additional logs can be enabled for analytics and troubleshooting upon request.' }
+      ],
+      privacy: [
+        { term: 'PII-minimizing by design', body: 'AIReady does not require personally identifiable information to function.' },
+        { term: 'Pseudonymous identifiers supported', body: 'If you need learner tracking, we recommend pseudonymous IDs rather than names or emails.' },
+        { term: 'Focus on the learning query', body: 'We optimize for instructional relevance, not learner identity.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700&display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#6321A4;text-decoration:none}a:hover{color:#4A0987}</style>
+</helmet>
+<div style="position:fixed;top:0;left:0;right:0;height:72px;background:#FFFFFF;border-bottom:1px solid #E2E4F3;z-index:50;display:flex;align-items:center;justify-content:center;font-family:'Rubik',system-ui,sans-serif">
+  <div style="width:100%;max-width:1200px;padding:0 32px;display:flex;align-items:center;gap:28px">
+    <a href="Home.dc.html" style="display:flex;align-items:center"><img src="assets/aiready-logo-primary.png" alt="AIReady" style="height:30px;display:block"></a>
+    <div style="flex:1"></div>
+    <a href="Demo Gallery.dc.html" style="font-size:15px;color:#1E052E" style-hover="color:#6321A4">Demo gallery</a>
+    <div style="position:relative;padding:24px 0;margin:-24px 0" onMouseEnter="{{ openResources }}" onMouseLeave="{{ closeResources }}">
+      <a href="Resources.dc.html" style="font-size:15px;color:#1E052E;display:inline-flex;align-items:center;gap:5px" style-hover="color:#6321A4">Resources
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></a>
+      <sc-if value="{{ resourcesOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;top:100%;left:-16px;background:#FFFFFF;border:1px solid #E2E4F3;border-radius:16px;padding:8px;display:flex;flex-direction:column;min-width:230px;box-shadow:0 12px 32px rgba(74,9,135,0.18)">
+          <a href="Resources.dc.html" style="font-size:14px;color:#1E052E;padding:9px 14px;border-radius:8px" style-hover="background:#E5E8FF">Resources home</a>
+          <a href="Security.dc.html" style="font-size:14px;color:#1E052E;padding:9px 14px;border-radius:8px" style-hover="background:#E5E8FF">Security &amp; data privacy</a>
+          <a href="https://arthalearning.com/ai-roleplay-toolkit/" target="_blank" style="font-size:14px;color:#1E052E;padding:9px 14px;border-radius:8px" style-hover="background:#E5E8FF">Whitepaper &amp; toolkit</a>
+        </div>
+      </sc-if>
+    </div>
+    <a href="FAQ.dc.html" style="font-size:15px;color:#1E052E" style-hover="color:#6321A4">FAQ</a>
+    <a href="Pricing.dc.html" style="font-size:15px;color:#1E052E" style-hover="color:#6321A4">Pricing</a>
+    <a href="About Us.dc.html" style="font-size:15px;color:#1E052E" style-hover="color:#6321A4">About us</a>
+    <a href="Book a Demo.dc.html" style="display:inline-flex;align-items:center;height:44px;padding:0 24px;border-radius:9999px;background:#6321A4;color:#FFFFFF;font-weight:700;font-size:14px;transition:transform 160ms cubic-bezier(0.16,1,0.3,1)" style-hover="transform:translateY(-1px);color:#FFFFFF" style-active="transform:scale(0.97)">Book a Demo</a>
+    <a href="#" style="font-size:14px;color:#4A0987;opacity:0.75" style-hover="opacity:1">Log in</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1280, &quot;height&quot;: 90}}">
+class Component extends DCLogic {
+  state = { resourcesOpen: false };
+  componentWillUnmount() { clearTimeout(this.t); }
+  renderVals() {
+    return {
+      resourcesOpen: this.state.resourcesOpen,
+      openResources: () => { clearTimeout(this.t); this.setState({ resourcesOpen: true }); },
+      closeResources: () => { clearTimeout(this.t); this.t = setTimeout(() => this.setState({ resourcesOpen: false }), 220); }
+    };
+  }
+}
+</script>
+</body>
+</html>

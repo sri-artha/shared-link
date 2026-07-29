@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#F4F5FB}a{color:#6321A4;text-decoration:none}a:hover{color:#4A0987}</style>
+</helmet>
+<section style="font-family:'Rubik',system-ui,sans-serif;color:#1E052E;padding:48px;display:flex;flex-direction:column;gap:32px">
+  <div>
+    <p style="font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#4A0987;margin:0">Turn 1 · AIReady and Artha Learning section</p>
+    <p style="font-size:16px;line-height:1.5;margin:8px 0 0;max-width:52em">Four layouts for the same content. Current live version is <a href="#1a">1a</a>. Tell me an id and I'll drop it into About Us.</p>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:32px">
+
+    <div id="1a" style="display:flex;flex-direction:column;gap:10px">
+      <span style="align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:1.2px;color:#FFFFFF;background:#1E052E;border-radius:9999px;padding:5px 14px">1a · current — inline logo title, checked list</span>
+      <div style="background:#FFFFFF;border:1px solid #E2E4F3;border-radius:24px;padding:64px 48px">
+        <div style="max-width:1040px;margin:0 auto">
+          <div style="display:flex;align-items:baseline;gap:20px;flex-wrap:wrap">
+            <h2 style="font-size:44px;font-weight:700;line-height:1.12;letter-spacing:-0.4px;margin:0">AIReady and</h2>
+            <img src="assets/artha-logo.png" alt="Artha Learning Inc." style="height:44px;display:block">
+          </div>
+          <p style="font-size:20px;line-height:1.5;margin:16px 0 0;max-width:34em;text-wrap:pretty">AIReady was created by Artha Learning Inc., a Canadian custom learning design and development company. You can use the technology on your own, or bring in the team that built it — most organizations do some of both.</p>
+          <div style="display:flex;flex-direction:column;gap:14px;margin-top:28px;max-width:34em">
+            <sc-for list="{{ points }}" as="r" hint-placeholder-count="3">
+              <span style="display:flex;align-items:flex-start;gap:12px;font-size:18px;line-height:1.5">
+                <span style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#E5F7FF,#E5E8FF);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4A0987" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                </span>{{ r }}</span>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="1b" style="display:flex;flex-direction:column;gap:10px">
+      <span style="align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:1.2px;color:#FFFFFF;background:#1E052E;border-radius:9999px;padding:5px 14px">1b · centered lockup, three quiet columns</span>
+      <div style="background:#FFFFFF;border:1px solid #E2E4F3;border-radius:24px;padding:64px 48px">
+        <div style="max-width:1040px;margin:0 auto;text-align:center">
+          <div style="display:flex;align-items:baseline;gap:20px;justify-content:center;flex-wrap:wrap">
+            <h2 style="font-size:44px;font-weight:700;line-height:1.12;letter-spacing:-0.4px;margin:0">AIReady and</h2>
+            <img src="assets/artha-logo.png" alt="Artha Learning Inc." style="height:44px;display:block">
+          </div>
+          <p style="font-size:20px;line-height:1.5;margin:16px auto 0;max-width:38em;text-wrap:pretty">AIReady was created by Artha Learning Inc., a Canadian custom learning design and development company. You can use the technology on your own, or bring in the team that built it — most organizations do some of both.</p>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:48px;text-align:left">
+            <sc-for list="{{ points }}" as="r" hint-placeholder-count="3">
+              <div style="border-top:2px solid #6321A4;padding-top:16px">
+                <span style="display:block;font-size:18px;line-height:1.5">{{ r }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="1c" style="display:flex;flex-direction:column;gap:10px">
+      <span style="align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:1.2px;color:#FFFFFF;background:#1E052E;border-radius:9999px;padding:5px 14px">1c · dark band, logo in the title, numbered list</span>
+      <div style="background:#4A0987;border-radius:24px;padding:64px 48px">
+        <div style="max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;align-items:start">
+          <div>
+            <div style="display:flex;align-items:baseline;gap:18px;flex-wrap:wrap">
+              <h2 style="font-size:44px;font-weight:700;line-height:1.12;letter-spacing:-0.4px;margin:0;color:#FFFFFF">AIReady and</h2>
+              <img src="assets/artha-logo-white.png" alt="Artha Learning Inc." style="height:40px;display:block">
+            </div>
+            <p style="font-size:20px;line-height:1.5;margin:16px 0 0;color:#D3D7F8;text-wrap:pretty">AIReady was created by Artha Learning Inc., a Canadian custom learning design and development company.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:20px">
+            <sc-for list="{{ numbered }}" as="r" hint-placeholder-count="3">
+              <span style="display:flex;align-items:flex-start;gap:14px;font-size:17px;line-height:1.5;color:#FFFFFF">
+                <span style="font-size:15px;font-weight:700;color:#D3D7F8;flex-shrink:0;padding-top:2px">{{ r.n }}</span>{{ r.text }}</span>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="1d" style="display:flex;flex-direction:column;gap:10px">
+      <span style="align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:1.2px;color:#FFFFFF;background:#1E052E;border-radius:9999px;padding:5px 14px">1d · logo-left masthead, hairline-separated rows</span>
+      <div style="background:#FFFFFF;border:1px solid #E2E4F3;border-radius:24px;padding:64px 48px">
+        <div style="max-width:1040px;margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:start">
+          <img src="assets/artha-logo.png" alt="Artha Learning Inc." style="height:64px;display:block">
+          <div>
+            <h2 style="font-size:44px;font-weight:700;line-height:1.12;letter-spacing:-0.4px;margin:0;text-wrap:balance">AIReady is built by a learning company</h2>
+            <p style="font-size:20px;line-height:1.5;margin:16px 0 0;text-wrap:pretty">Artha Learning Inc. is a Canadian custom learning design and development company. You can use the technology on your own, or bring in the team that built it.</p>
+            <div style="display:flex;flex-direction:column;margin-top:28px">
+              <sc-for list="{{ points }}" as="r" hint-placeholder-count="3">
+                <span style="display:block;font-size:18px;line-height:1.5;padding:16px 0;border-top:1px solid #E2E4F3">{{ r }}</span>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const points = [
+      'AIReady provides the AI technology and infrastructure',
+      'Artha Learning can help you design and develop the learning experience',
+      'Use the technology independently, or engage the team for implementation support'
+    ];
+    return { points, numbered: points.map((text, i) => ({ n: '0' + (i + 1), text })) };
+  }
+}
+</script>
+</body>
+</html>
